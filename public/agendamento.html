@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Agendamentos | Mmaia Brasil</title>
+    <link rel="icon" href="/img/maiaFavicon.png" type="image/png">
+    <link rel="stylesheet" href="/styles/reset.css">
+    <link rel="stylesheet" href="/styles/tokens.css">
+    <link rel="stylesheet" href="/styles/themes.css">
+    <link rel="stylesheet" href="/styles/base.css">
+    <link rel="stylesheet" href="/styles/utilities.css">
+    <link rel="stylesheet" href="/styles/componentes.css">
+    <link rel="stylesheet" href="/styles/app.css">
+    <link rel="stylesheet" href="/styles/paginas.css">
+    <script type="module" src="/scripts/pages/app.js"></script>
+    <script type="module" src="/scripts/pages/agendamento.js"></script>
+</head>
+<body data-pagina="agendamento" data-perfil="usuario">
+    <a class="link-pular" href="#conteudo">Pular para o conteúdo</a>
+    <div class="app-pagina">
+        <header id="app-cabecalho"></header>
+        <main class="conteudo" id="conteudo">
+            <div class="pagina-titulo">
+                <h1>Agendar consulta</h1>
+                <p>Escolha o profissional, o dia e o horário. Você confere tudo antes de confirmar.</p>
+            </div>
+            <form id="form-agendamento" class="agendar" novalidate>
+                <div class="agendar__coluna">
+                <fieldset class="opcoes" id="opcoes-profissionais">
+                    <legend class="secao-legenda"><h2>1. Profissional</h2></legend>
+                </fieldset>
+                <fieldset class="opcoes" id="opcoes-modalidade">
+                    <legend class="secao-legenda"><h2>2. Modalidade</h2></legend>
+                </fieldset>
+                </div>
+                <div class="agendar__coluna">
+                <section class="stack" aria-labelledby="titulo-data">
+                    <h2 id="titulo-data">3. Dia</h2>
+                    <p class="texto-suave" id="dica-disponibilidade"></p>
+                    <div id="calendario"></div>
+                </section>
+                <section class="stack" aria-labelledby="titulo-horario">
+                    <h2 id="titulo-horario">4. Horário</h2>
+                    <p class="texto-suave" id="dica-horarios" aria-live="polite">Escolha um profissional e um dia.</p>
+                    <ul class="chips" id="horarios"></ul>
+                </section>
+                <section class="stack" aria-labelledby="titulo-contato">
+                    <h2 id="titulo-contato">5. Contato e observações</h2>
+                    <div class="formulario-grade">
+                        <div class="campo">
+                            <label for="telefone">Telefone com DDD</label>
+                            <input class="input" id="telefone" type="tel" autocomplete="tel" placeholder="(19) 91234-5678" data-edita>
+                        </div>
+                        <div class="campo campo--cheio">
+                            <label for="observacoes">Observações para o profissional (opcional)</label>
+                            <textarea class="input" id="observacoes" maxlength="500" data-edita></textarea>
+                        </div>
+                    </div>
+                </section>
+                <p class="msg-formulario" id="erro-formulario" role="alert" data-tipo="erro"></p>
+                <div><button class="btn" type="submit" data-edita>Revisar e confirmar</button></div>
+                </div>
+            </form>
+            <section class="secao" aria-labelledby="titulo-minhas">
+                <h2 id="titulo-minhas">Minhas consultas</h2>
+                <ul class="grid-cartoes" id="minhas-consultas"></ul>
+            </section>
+        </main>
+        <footer id="rodape"></footer>
+    </div>
+</body>
+</html>

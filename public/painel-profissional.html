@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel do Profissional - Maia Care</title>
+    <link rel="icon" href="img/maiaFavicon.png" type="image/png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="./style/painel-profissional.css">
+    
+    <link rel="stylesheet" href="./style/responsivo.css">
+    <link rel="stylesheet" href="/styles/telemedicina-sala.css">
+    <script type="module" src="/scripts/pages/painel-telemedicina.js"></script>
+    
+    <link rel="stylesheet" href="/styles/tokens.css">
+    <link rel="stylesheet" href="/styles/themes.css">
+    <link rel="stylesheet" href="/styles/app.css">
+    <script type="module" src="/scripts/pages/app.js"></script>
+</head>
+
+<body data-pagina="painel-profissional" data-perfil="profissional">
+    <a class="link-pular" href="#conteudo">Pular para o conteúdo</a>
+    <div class="app-pagina">
+        <header id="app-cabecalho"></header>
+
+    
+
+    <main class="conteudo" id="conteudo">
+        <div class="header-painel">
+            <div>
+                <h1>Gestão de Consultas & Prontuários</h1>
+                <p style="font-size: 13px; color: #8c735d;">Bem-vindo(a) de volta!</p>
+            </div>
+        </div>
+
+        <div class="abas-nav">
+            <button class="aba-btn ativa" onclick="mudarAba('agenda')"><i class="fa-solid fa-calendar-days"></i> Agenda
+                de Consultas</button>
+            <button class="aba-btn" onclick="mudarAba('telemedicina')"><i class="fa-solid fa-video"></i> Telemedicina</button>
+            <button class="aba-btn" onclick="mudarAba('prontuarios')"><i class="fa-solid fa-file-medical"></i>
+                Prontuários dos Pacientes</button>
+        </div>
+
+        <!-- ABA 1: AGENDA DE CONSULTAS -->
+        <section id="aba-agenda" class="secao-aba ativa">
+            <div class="grid-agenda">
+                <div class="card">
+                    <h3 style="color: #7f5539; margin-bottom: 12px; font-size: 15px;"><i class="fa-solid fa-filter"></i>
+                        Filtrar Data</h3>
+                    <input type="date" id="filtroData"
+                        style="width:100%; padding: 10px; border: 1px solid #d9c5b2; border-radius: 8px;"
+                        onchange="renderizarTabelaAgenda()">
+                    <button onclick="limparFiltroData()"
+                        style="margin-top: 8px; font-size: 12px; background: none; border: none; color: #7f5539; cursor: pointer; text-decoration: underline;">Mostrar
+                        todas as datas</button>
+                </div>
+
+                <div class="card">
+                    <h3 style="color: #7f5539; margin-bottom: 12px; font-size: 16px;"><i
+                            class="fa-solid fa-list-check"></i> Próximas Consultas</h3>
+                    <table class="tabela">
+                        <thead>
+                            <tr>
+                                <th>Paciente</th>
+                                <th>Data / Hora</th>
+                                <th>Modalidade</th>
+                                <th>Status</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabelaAgenda">
+                            <tr>
+                                <td colspan="5">Carregando consultas...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABA 2: PRONTUÁRIOS E HISTÓRICO -->
+        <section id="aba-telemedicina" class="secao-aba">
+            <h2>Telemedicina</h2>
+            <p>Consultas online agendadas. Você e a paciente entram na mesma sala, com vídeo, áudio e chat.</p>
+            <ul class="tm-lista" id="lista-consultas"></ul>
+        </section>
+
+        <section id="aba-prontuarios" class="secao-aba">
+            <div class="card">
+                <h3 style="color: #7f5539; margin-bottom: 16px; font-size: 16px;"><i
+                        class="fa-solid fa-pen-to-square"></i> Registrar / Novo Prontuário</h3>
+
+                <div class="form-grupo">
+                    <label>Selecione o Paciente:</label>
+                    <select id="selectPaciente" onchange="carregarHistoricoProntuario()">
+                        <option value="">Selecione...</option>
+                    </select>
+                </div>
+
+                <input type="hidden" id="prontuarioAgendamentoId">
+
+                <div class="form-grupo">
+                    <label>Anamnese / Relato Clinico:</label>
+                    <textarea id="txtAnamnese" rows="4"
+                        placeholder="Escreva aqui a evolução ou queixas do paciente..."></textarea>
+                </div>
+
+                <div class="form-grupo">
+                    <label>Conduta Técnica / Recomendações:</label>
+                    <textarea id="txtConduta" rows="3"
+                        placeholder="Prescrições, orientações ou encaminhamentos..."></textarea>
+                </div>
+
+                <button class="btn-acao" onclick="salvarProntuario()"><i class="fa-solid fa-floppy-disk"></i> Salvar
+                    Registro</button>
+            </div>
+
+            <div class="card">
+                <h3 style="color: #7f5539; margin-bottom: 12px; font-size: 16px;"><i
+                        class="fa-solid fa-clock-rotate-left"></i> Histórico do Paciente</h3>
+                <div id="containerHistorico">
+                    <p style="font-size: 13px; color: gray;">Selecione um paciente acima para visualizar o histórico de
+                        prontuários.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+        <footer id="rodape"></footer>
+
+    <script src="js/painel-profissional.js"></script>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Painel de acompanhamento | Mmaia Brasil</title>
+    <link rel="icon" href="/img/maiaFavicon.png" type="image/png">
+    <link rel="stylesheet" href="/styles/reset.css">
+    <link rel="stylesheet" href="/styles/tokens.css">
+    <link rel="stylesheet" href="/styles/themes.css">
+    <link rel="stylesheet" href="/styles/base.css">
+    <link rel="stylesheet" href="/styles/utilities.css">
+    <link rel="stylesheet" href="/styles/componentes.css">
+    <link rel="stylesheet" href="/styles/app.css">
+    <link rel="stylesheet" href="/styles/paginas.css">
+    <link rel="stylesheet" href="/styles/humores.css">
+    <script type="module" src="/scripts/pages/app.js"></script>
+    <script type="module" src="/scripts/pages/painel.js"></script>
+</head>
+<body data-pagina="dashboard-contato-apoio" data-perfil="contato_apoio">
+    <a class="link-pular" href="#conteudo">Pular para o conteúdo</a>
+    <div class="app-pagina">
+        <header id="app-cabecalho"></header>
+        <main class="conteudo" id="conteudo">
+            <div class="pagina-titulo">
+                <h1 id="saudacao">Olá!</h1>
+                <p id="fase">Carregando...</p>
+            </div>
+            <div class="painel-grade">
+                <section class="card stack" aria-labelledby="titulo-agenda">
+                    <h2 id="titulo-agenda">Agenda</h2>
+                    <div id="calendario-painel"></div>
+                    <h3>Próximas consultas</h3>
+                    <ul class="stack lista-limpa" id="proximas"></ul>
+                </section>
+                <section class="stack" aria-labelledby="titulo-registros">
+                    <h2 id="titulo-registros">Como ela tem se sentido</h2>
+                    <ul class="historico" id="registros-recentes"></ul>
+                    <p><a href="/diario.html">Ver o diário completo</a></p>
+                </section>
+                <section class="painel-largo secao" aria-labelledby="titulo-novidades">
+                    <h2 id="titulo-novidades">Como apoiar</h2>
+                    <ul class="grid-cartoes lista-limpa" id="novidades"></ul>
+                </section>
+            </div>
+        </main>
+        <footer id="rodape"></footer>
+    </div>
+</body>
+</html>

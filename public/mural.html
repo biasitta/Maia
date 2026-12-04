@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Mural | Mmaia Brasil</title>
+    <link rel="icon" href="/img/maiaFavicon.png" type="image/png">
+    <link rel="stylesheet" href="/styles/reset.css">
+    <link rel="stylesheet" href="/styles/tokens.css">
+    <link rel="stylesheet" href="/styles/themes.css">
+    <link rel="stylesheet" href="/styles/base.css">
+    <link rel="stylesheet" href="/styles/utilities.css">
+    <link rel="stylesheet" href="/styles/componentes.css">
+    <link rel="stylesheet" href="/styles/app.css">
+    <link rel="stylesheet" href="/styles/paginas.css">
+    <script type="module" src="/scripts/pages/app.js"></script>
+    <script type="module" src="/scripts/pages/mural.js"></script>
+</head>
+<body data-pagina="mural" data-perfil="usuario">
+    <a class="link-pular" href="#conteudo">Pular para o conteúdo</a>
+    <div class="app-pagina">
+        <header id="app-cabecalho"></header>
+        <main class="conteudo" id="conteudo">
+            <div class="pagina-titulo">
+                <h1>Mural de apoio</h1>
+                <p>Compartilhe relatos e acolha outras mães. Você pode publicar como anônima.</p>
+            </div>
+            <form id="form-post" class="card stack" novalidate>
+                <div class="campo">
+                    <label for="texto-post">Seu relato</label>
+                    <textarea class="input" id="texto-post" maxlength="1000" data-edita></textarea>
+                </div>
+                <label class="caixa"><input type="checkbox" id="anonimo" data-edita><span>Publicar como anônima</span></label>
+                <div><button class="btn" type="submit" data-edita>Publicar</button></div>
+            </form>
+            <section class="secao" aria-labelledby="titulo-posts">
+                <h2 id="titulo-posts">Relatos</h2>
+                <ul class="stack lista-limpa" id="lista-posts"></ul>
+            </section>
+        </main>
+        <footer id="rodape"></footer>
+    </div>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Meu perfil | Mmaia Brasil</title>
+    <link rel="icon" href="/img/maiaFavicon.png" type="image/png">
+    <link rel="stylesheet" href="/styles/reset.css">
+    <link rel="stylesheet" href="/styles/tokens.css">
+    <link rel="stylesheet" href="/styles/themes.css">
+    <link rel="stylesheet" href="/styles/base.css">
+    <link rel="stylesheet" href="/styles/utilities.css">
+    <link rel="stylesheet" href="/styles/componentes.css">
+    <link rel="stylesheet" href="/styles/app.css">
+    <link rel="stylesheet" href="/styles/paginas.css">
+    <script type="module" src="/scripts/pages/app.js"></script>
+    <script type="module" src="/scripts/pages/perfil.js"></script>
+</head>
+<body data-pagina="perfil" data-perfil="usuario">
+    <a class="link-pular" href="#conteudo">Pular para o conteúdo</a>
+    <div class="app-pagina">
+        <header id="app-cabecalho"></header>
+        <main class="conteudo" id="conteudo">
+            <div class="pagina-titulo">
+                <h1>Meu perfil</h1>
+                <p>Seus dados, sua rede de apoio e suas preferências de acessibilidade.</p>
+            </div>
+            <form id="form-perfil" class="card stack" novalidate>
+                <h2>Dados pessoais</h2>
+                <div class="formulario-grade">
+                    <div class="campo"><label for="nome">Nome completo</label><input class="input" id="nome" autocomplete="name" data-edita></div>
+                    <div class="campo"><label for="email">E-mail</label><input class="input" id="email" type="email" readonly aria-describedby="ajuda-email"><p class="campo__ajuda" id="ajuda-email">O e-mail não pode ser alterado.</p></div>
+                    <div class="campo"><label for="nascimento">Data de nascimento</label><input class="input" id="nascimento" readonly></div>
+                    <div class="campo"><label for="telefone">Telefone com DDD</label><input class="input" id="telefone" type="tel" autocomplete="tel" data-edita></div>
+                    <div class="campo"><label for="fase">Fase</label><select class="input" id="fase" data-edita><option value="gestante">Gestante</option><option value="puerpera">Puérpera</option></select></div>
+                    <div class="campo"><label for="semanas">Semanas de gestação</label><input class="input" id="semanas" type="number" min="0" max="42" inputmode="numeric" data-edita></div>
+                </div>
+                <p class="msg-formulario" id="erro-perfil" role="alert"></p>
+                <div><button class="btn" type="submit" id="botao-salvar" data-edita>Salvar alterações</button></div>
+            </form>
+
+            <section class="card stack secao" aria-labelledby="titulo-contatos">
+                <h2 id="titulo-contatos">Contatos de apoio</h2>
+                <p class="texto-suave">Pessoas de confiança que podem acompanhar você, somente para leitura.</p>
+                <ul class="stack lista-limpa" id="lista-contatos"></ul>
+                <div><button type="button" class="btn btn--secundario" id="abrir-contato" data-edita>Adicionar contato de apoio</button></div>
+            </section>
+
+            <section class="card stack secao" id="seguranca"></section>
+            <section class="card stack secao" id="preferencias"></section>
+            <section class="card stack secao" id="privacidade"></section>
+        </main>
+        <footer id="rodape"></footer>
+    </div>
+</body>
+</html>

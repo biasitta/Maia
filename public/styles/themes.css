@@ -1,0 +1,31 @@
+/* Tema de alto contraste: ativado por [data-tema="alto-contraste"] ou preferência do SO. */
+:root[data-tema="alto-contraste"] {
+  --cor-primaria: #ffe14d;
+  --cor-fundo-inicio: #000000;
+  --cor-fundo-fim: #000000;
+  --cor-elemento: #1a1a1a;
+  --cor-primaria-hover: #fff2a0;
+  --cor-primaria-suave: #1a1a1a;
+  --cor-secundaria: #7fe3ee;
+  --cor-fundo: #000000;
+  --cor-superficie: #0d0d0d;
+  --cor-texto: #ffffff;
+  --cor-texto-suave: #e6e6e6;
+  --cor-borda: #ffffff;
+  --cor-sucesso: #7dff9b;
+  --cor-erro: #ff9a9a;
+  --cor-aviso: #ffd37a;
+  --cor-foco: #00e5ff;
+  --cor-texto-sobre-primaria: #000000;
+  --cor-texto-sobre-erro: #000000;
+  --sombra-card: 0 0 0 2px #ffffff;
+}
+
+@media (prefers-contrast: more) {
+  :root:not([data-tema="padrao"]) {
+    --cor-primaria: #4f2f1a;
+    --cor-texto: #000000;
+    --cor-texto-suave: #1f1f1f;
+    --cor-borda: #000000;
+  }
+}

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Confirmar e-mail | Mmaia Brasil</title>
+  <link rel="icon" href="/img/maiaFavicon.png" type="image/png">
+  <link rel="stylesheet" href="/styles/reset.css">
+  <link rel="stylesheet" href="/styles/tokens.css">
+  <link rel="stylesheet" href="/styles/themes.css">
+  <link rel="stylesheet" href="/styles/base.css">
+  <link rel="stylesheet" href="/styles/utilities.css">
+  <link rel="stylesheet" href="/styles/componentes.css">
+  <link rel="stylesheet" href="/styles/autenticacao.css">
+  <script type="module" src="/scripts/pages/verificacao.js"></script>
+</head>
+<body class="pagina-acesso">
+  <a class="link-pular" href="#conteudo">Pular para o conteúdo</a>
+  <main id="conteudo" class="acesso-centro">
+    <div class="cartao-dividido">
+      <section class="painel-marca" aria-labelledby="titulo-verificacao">
+        <div class="marca-linha"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z"/></svg><a class="marca" href="/">Mmaia Brasil</a></div>
+        <h1 id="titulo-verificacao">Confirme seu e-mail</h1>
+        <p>Enviamos um código de 6 dígitos. Ele garante que a conta é sua.</p>
+      </section>
+      <section class="painel-form" aria-label="Código de verificação">
+        <h2>Verificação em duas etapas</h2>
+        <p class="msg-formulario" id="aviso-email" data-tipo="erro" role="alert" hidden></p>
+        <form class="login-form" id="form-verificacao" novalidate>
+          <fieldset class="etapa">
+            <legend class="sr-only">Código de 6 dígitos</legend>
+            <div class="codigo-campos" id="codigo-campos"></div>
+          </fieldset>
+          <p class="msg-formulario" id="msg-formulario" role="alert"></p>
+          <button class="btn" type="submit" id="botao-confirmar">Confirmar</button>
+        </form>
+        <div class="links">
+          <button class="btn btn--secundario" type="button" id="botao-reenviar" disabled>Reenviar código</button>
+          <p class="texto-suave" id="texto-contagem" aria-live="polite"></p>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer id="rodape"></footer>
+</body>
+</html>

@@ -1,0 +1,7 @@
+.container { width: min(100% - 2rem, var(--largura-conteudo)); margin-inline: auto; }
+.grid-auto { display: grid; gap: var(--esp-6); grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); }
+.flex { display: flex; gap: var(--esp-4); }
+.flex-wrap { flex-wrap: wrap; }
+.stack > * + * { margin-top: var(--esp-4); }
+.texto-suave { color: var(--cor-texto-suave); }
+.centralizado { text-align: center; }

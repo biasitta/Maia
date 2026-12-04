@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Profissionais | Mmaia Brasil</title>
+    <link rel="icon" href="/img/maiaFavicon.png" type="image/png">
+    <link rel="stylesheet" href="/styles/reset.css">
+    <link rel="stylesheet" href="/styles/tokens.css">
+    <link rel="stylesheet" href="/styles/themes.css">
+    <link rel="stylesheet" href="/styles/base.css">
+    <link rel="stylesheet" href="/styles/utilities.css">
+    <link rel="stylesheet" href="/styles/componentes.css">
+    <link rel="stylesheet" href="/styles/app.css">
+    <link rel="stylesheet" href="/styles/paginas.css">
+    <script type="module" src="/scripts/pages/app.js"></script>
+    <script type="module" src="/scripts/pages/profissionais.js"></script>
+</head>
+<body data-pagina="profissionais" data-perfil="usuario">
+    <a class="link-pular" href="#conteudo">Pular para o conteúdo</a>
+    <div class="app-pagina">
+        <header id="app-cabecalho"></header>
+        <main class="conteudo" id="conteudo">
+            <div class="pagina-titulo">
+                <h1>Profissionais</h1>
+                <p>Conheça quem pode cuidar de você na gestação e no pós-parto. Escolha um profissional para ver os detalhes e agendar.</p>
+            </div>
+            <div class="stack">
+                <div class="campo">
+                    <label for="busca">Buscar por nome</label>
+                    <input class="input" id="busca" type="search" autocomplete="off" placeholder="Digite o nome do profissional">
+                </div>
+                <ul class="chips" id="filtros" aria-label="Filtrar por especialidade"></ul>
+                <p class="texto-suave" id="contagem" aria-live="polite"></p>
+                <ul class="grid-cartoes" id="lista-profissionais"></ul>
+            </div>
+        </main>
+        <footer id="rodape"></footer>
+    </div>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Criar conta | Mmaia Brasil</title>
+  <link rel="icon" href="/img/maiaFavicon.png" type="image/png">
+  <link rel="stylesheet" href="/styles/reset.css">
+  <link rel="stylesheet" href="/styles/tokens.css">
+  <link rel="stylesheet" href="/styles/themes.css">
+  <link rel="stylesheet" href="/styles/base.css">
+  <link rel="stylesheet" href="/styles/utilities.css">
+  <link rel="stylesheet" href="/styles/componentes.css">
+  <link rel="stylesheet" href="/styles/autenticacao.css">
+  <script type="module" src="/scripts/pages/cadastro.js"></script>
+</head>
+<body class="pagina-acesso">
+  <a class="link-pular" href="#conteudo">Pular para o conteúdo</a>
+  <main id="conteudo" class="acesso-centro">
+    <div class="cartao-dividido">
+      <section class="painel-marca" aria-labelledby="titulo-cadastro">
+        <a class="marca" href="/">Mmaia Brasil</a>
+        <h1 id="titulo-cadastro">Vamos começar</h1>
+        <p>Crie sua conta em três passos rápidos. Pedimos apenas o necessário para cuidar de você.</p>
+        <p><a class="link-claro" href="/login">Já tenho conta</a></p>
+      </section>
+      <section class="painel-form" aria-label="Formulário de cadastro">
+        <p class="passos" id="indicador-passo" aria-live="polite"></p>
+        <form class="login-form" id="form-cadastro" novalidate>
+          <fieldset class="etapa" data-etapa="1">
+            <legend>Sua conta</legend>
+            <div class="campo"><label for="nome">Nome completo</label>
+              <input class="input" id="nome" name="Nome" autocomplete="name" required aria-describedby="erro-nome"><p class="campo__erro" id="erro-nome"></p></div>
+            <div class="campo"><label for="email">E-mail</label>
+              <input class="input" id="email" name="Email" type="email" autocomplete="email" required aria-describedby="erro-email"><p class="campo__erro" id="erro-email"></p></div>
+            <div class="campo"><label for="senha">Senha</label>
+              <div class="campo__entrada"><input class="input" id="senha" name="Senha" type="password" autocomplete="new-password" required aria-describedby="ajuda-senha erro-senha">
+                <button class="btn-olho" type="button" id="alternar-senha" aria-controls="senha" aria-pressed="false" aria-label="Mostrar senha"></button></div>
+              <p class="campo__ajuda" id="ajuda-senha">Mínimo de 8 caracteres.</p><p class="campo__erro" id="erro-senha"></p></div>
+          </fieldset>
+          <fieldset class="etapa" data-etapa="2" hidden>
+            <legend>Sobre você</legend>
+            <div class="campo"><label for="data">Data de nascimento</label>
+              <input class="input" id="data" name="DataNascimento" type="date" required aria-describedby="erro-data"><p class="campo__erro" id="erro-data"></p></div>
+            <div class="campo"><label for="fase">Fase</label>
+              <select class="input" id="fase" name="Fase" required>
+                <option value="gestante">Gestante</option><option value="puerpera">Puérpera</option></select></div>
+            <div class="campo"><label for="semanas">Semanas de gestação (opcional)</label>
+              <input class="input" id="semanas" name="SemanasGestacao" type="number" min="0" max="42" inputmode="numeric" aria-describedby="erro-semanas"><p class="campo__erro" id="erro-semanas"></p></div>
+            <div class="campo"><label for="telefone">Telefone com DDD</label>
+              <input class="input" id="telefone" name="Telefone" type="tel" autocomplete="tel" placeholder="(19) 91234-5678" required aria-describedby="erro-telefone"><p class="campo__erro" id="erro-telefone"></p></div>
+          </fieldset>
+          <fieldset class="etapa" data-etapa="3" hidden>
+            <legend>Rede de apoio e privacidade</legend>
+            <p class="texto-suave">Indique uma pessoa de confiança para acompanhar você em modo de leitura. É opcional.</p>
+            <button class="btn btn--secundario" type="button" id="abrir-contato">Adicionar contato de apoio</button>
+            <p class="badge" id="resumo-contato" hidden></p>
+            <div class="campo"><label class="caixa"><input type="checkbox" id="consentimento" name="Termos" value="1" aria-describedby="erro-consentimento">
+              <span>Li e aceito a <a href="/privacidade" target="_blank" rel="noopener noreferrer">Política de Privacidade<span class="sr-only"> (abre em nova aba)</span></a> e autorizo o tratamento dos meus dados de saúde para uso na plataforma, conforme a LGPD.</span></label>
+              <p class="campo__erro" id="erro-consentimento"></p></div>
+          </fieldset>
+          <p class="msg-formulario" id="msg-formulario" role="alert"></p>
+          <div class="flex flex-wrap">
+            <button class="btn btn--secundario" type="button" id="voltar" hidden>Voltar</button>
+            <button class="btn" type="submit" id="avancar">Continuar</button>
+          </div>
+        </form>
+      </section>
+    </div>
+  </main>
+  <footer id="rodape"></footer>
+</body>
+</html>

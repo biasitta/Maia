@@ -1,0 +1,24 @@
+/* Gerado a partir de scripts/constants/humores.js: cada reação tem a sua cor. */
+[data-humor="Feliz"] { --humor-cor: #946200; --humor-fundo: #fff3c4; --humor-cor-alta: #ffe14d; }
+[data-humor="Animada"] { --humor-cor: #b43a0a; --humor-fundo: #ffe3d1; --humor-cor-alta: #ffb347; }
+[data-humor="Grata"] { --humor-cor: #a31553; --humor-fundo: #fde2ee; --humor-cor-alta: #ff8fc7; }
+[data-humor="Tranquila"] { --humor-cor: #2b6f35; --humor-fundo: #dff3e1; --humor-cor-alta: #7dff9b; }
+[data-humor="Cansada"] { --humor-cor: #475569; --humor-fundo: #e2e8f0; --humor-cor-alta: #b8c4d6; }
+[data-humor="Ansiosa"] { --humor-cor: #5b21b6; --humor-fundo: #ece3fb; --humor-cor-alta: #c4a3ff; }
+[data-humor="Triste"] { --humor-cor: #1e40af; --humor-fundo: #dbe7ff; --humor-cor-alta: #7fb0ff; }
+[data-humor="Sozinha"] { --humor-cor: #0f6a62; --humor-fundo: #d9f2ef; --humor-cor-alta: #5eead4; }
+[data-humor="Irritada"] { --humor-cor: #a61b1b; --humor-fundo: #fde0e0; --humor-cor-alta: #ff8a8a; }
+[data-humor="Sobrecarregada"] { --humor-cor: #85370a; --humor-fundo: #f6e4d3; --humor-cor-alta: #f0a868; }
+[data-humor="Assustada"] { --humor-cor: #7a1783; --humor-fundo: #f7dffa; --humor-cor-alta: #f0a0ff; }
+
+.humor { border-color: var(--humor-cor, var(--cor-borda)); }
+.humor:has(input:checked) { background: var(--humor-fundo, var(--cor-elemento)); border-color: var(--humor-cor, var(--cor-primaria)); outline-color: var(--humor-cor, var(--cor-primaria)); }
+.humor:has(input:checked) .humor-icone { color: var(--humor-cor, currentcolor); }
+.humor:has(input:checked) > span { color: var(--cor-texto); text-decoration: underline; text-underline-offset: 0.25em; }
+.humor .humor-icone { color: var(--humor-cor, currentcolor); }
+.historico__item[data-humor] { border-left: 8px solid var(--humor-cor); }
+.historico__item[data-humor] .humor-icone { color: var(--humor-cor); }
+
+:root[data-tema="alto-contraste"] .humor,
+:root[data-tema="alto-contraste"] .historico__item[data-humor] { --humor-cor: var(--humor-cor-alta); --humor-fundo: #1a1a1a; }
+:root[data-tema="alto-contraste"] .humor { border-color: var(--humor-cor-alta, var(--cor-borda)); }

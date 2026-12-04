@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Rede de apoio | Mmaia Brasil</title>
+    <link rel="icon" href="/img/maiaFavicon.png" type="image/png">
+    <link rel="stylesheet" href="/styles/reset.css">
+    <link rel="stylesheet" href="/styles/tokens.css">
+    <link rel="stylesheet" href="/styles/themes.css">
+    <link rel="stylesheet" href="/styles/base.css">
+    <link rel="stylesheet" href="/styles/utilities.css">
+    <link rel="stylesheet" href="/styles/componentes.css">
+    <link rel="stylesheet" href="/styles/app.css">
+    <link rel="stylesheet" href="/styles/paginas.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+    <script type="module" src="/scripts/pages/app.js"></script>
+    <script type="module" src="/scripts/pages/redeapoio.js"></script>
+</head>
+<body data-pagina="redeapoio" data-perfil="usuario">
+    <a class="link-pular" href="#conteudo">Pular para o conteúdo</a>
+    <div class="app-pagina">
+        <header id="app-cabecalho"></header>
+        <main class="conteudo" id="conteudo">
+            <div class="pagina-titulo">
+                <h1>Rede de apoio</h1>
+                <p>Encontre serviços de saúde e acolhimento perto de você e peça o apoio de uma voluntária.</p>
+            </div>
+
+
+            <section class="secao" aria-labelledby="titulo-mapa">
+                <h2 id="titulo-mapa">Apoio perto de você</h2>
+                <form class="busca" id="form-busca" role="search">
+                    <label class="sr-only" for="campo-busca">Endereço, bairro ou cidade</label>
+                    <input class="input" id="campo-busca" type="search" placeholder="Digite um endereço, bairro ou cidade" autocomplete="off">
+                    <button class="btn" type="submit">Buscar</button>
+                    <button class="btn btn--secundario" type="button" id="usar-localizacao">Usar minha localização</button>
+                </form>
+                <p class="texto-suave">Buscando perto de: <strong id="rotulo-centro"></strong></p>
+                <ul class="chips" id="filtros" aria-label="Filtrar por tipo de serviço"></ul>
+                <p class="texto-suave" id="status-mapa" role="status" aria-live="polite"></p>
+                <div class="rede-layout">
+                    <div id="mapa" class="mapa" role="region" aria-label="Mapa dos locais de apoio"></div>
+                    <div class="stack">
+                        <p class="texto-suave" id="contagem" aria-live="polite"></p>
+                        <ul class="lista-locais" id="lista-locais"></ul>
+                        <button class="btn btn--secundario" type="button" id="mais-locais" hidden>Mostrar mais</button>
+                    </div>
+                </div>
+                <p class="texto-suave">Os locais vêm do OpenStreetMap e podem estar desatualizados. Confirme horários e atendimento por telefone antes de ir.</p>
+            </section>
+
+            <section class="secao" aria-labelledby="titulo-emergencia">
+                <h2 id="titulo-emergencia">Precisa de ajuda agora?</h2>
+                <ul class="emergencias" id="emergencias"></ul>
+            </section>
+        </main>
+        <footer id="rodape"></footer>
+    </div>
+</body>
+</html>

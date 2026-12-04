@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Diário emocional | Mmaia Brasil</title>
+    <link rel="icon" href="/img/maiaFavicon.png" type="image/png">
+    <link rel="stylesheet" href="/styles/reset.css">
+    <link rel="stylesheet" href="/styles/tokens.css">
+    <link rel="stylesheet" href="/styles/themes.css">
+    <link rel="stylesheet" href="/styles/base.css">
+    <link rel="stylesheet" href="/styles/utilities.css">
+    <link rel="stylesheet" href="/styles/componentes.css">
+    <link rel="stylesheet" href="/styles/app.css">
+    <link rel="stylesheet" href="/styles/paginas.css">
+    <link rel="stylesheet" href="/styles/humores.css">
+    <script type="module" src="/scripts/pages/app.js"></script>
+    <script type="module" src="/scripts/pages/diario.js"></script>
+</head>
+<body data-pagina="diario" data-perfil="usuario">
+    <a class="link-pular" href="#conteudo">Pular para o conteúdo</a>
+    <div class="app-pagina">
+        <header id="app-cabecalho"></header>
+        <main class="conteudo" id="conteudo">
+            <div class="pagina-titulo">
+                <h1>Diário emocional</h1>
+                <p>Um espaço só seu. Registre como você se sente, no seu ritmo.</p>
+            </div>
+            <form id="form-diario" class="card stack" novalidate>
+                <fieldset class="humores" id="opcoes-humor">
+                    <legend class="secao-legenda"><h2>Como você está hoje?</h2></legend>
+                </fieldset>
+                <div class="campo">
+                    <label for="texto">Quer escrever mais alguma coisa? (opcional)</label>
+                    <textarea class="input" id="texto" maxlength="1000" data-edita></textarea>
+                </div>
+                <div><button class="btn" type="submit" id="botao-salvar" data-edita>Salvar no diário</button></div>
+            </form>
+            <section class="secao" aria-labelledby="titulo-historico">
+                <h2 id="titulo-historico">Seu histórico</h2>
+                <ul class="historico" id="historico"></ul>
+            </section>
+        </main>
+        <footer id="rodape"></footer>
+    </div>
+</body>
+</html>

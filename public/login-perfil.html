@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Entrar | Mmaia Brasil</title>
+  <link rel="icon" href="/img/maiaFavicon.png" type="image/png">
+  <link rel="stylesheet" href="/styles/reset.css">
+  <link rel="stylesheet" href="/styles/tokens.css">
+  <link rel="stylesheet" href="/styles/themes.css">
+  <link rel="stylesheet" href="/styles/base.css">
+  <link rel="stylesheet" href="/styles/utilities.css">
+  <link rel="stylesheet" href="/styles/componentes.css">
+  <link rel="stylesheet" href="/styles/autenticacao.css">
+  <script type="module" src="/scripts/pages/login-perfil.js"></script>
+</head>
+<body class="pagina-acesso">
+  <a class="link-pular" href="#conteudo">Pular para o conteúdo</a>
+  <main id="conteudo" class="acesso-centro">
+    <div class="cartao-dividido">
+      <section class="painel-marca" aria-labelledby="titulo-login">
+        <div class="marca-linha"><span id="icone-perfil"></span><a class="marca" href="/">Mmaia Brasil</a></div>
+        <h1 id="titulo-login"></h1>
+        <p id="texto-boasvindas"></p>
+        <a class="link-claro" href="/" id="link-trocar-perfil">Trocar perfil</a>
+      </section>
+      <section class="painel-form" aria-label="Formulário de acesso">
+        <h2 id="titulo-form">Login</h2>
+        <form class="login-form" id="form-login" novalidate>
+          <div class="campo">
+            <label for="identificador" id="rotulo-identificador"></label>
+            <input class="input" id="identificador" name="identificador" type="email" autocomplete="email" required aria-describedby="erro-identificador">
+            <p class="campo__erro" id="erro-identificador"></p>
+          </div>
+          <div class="campo">
+            <label for="segredo" id="rotulo-segredo"></label>
+            <div class="campo__entrada">
+              <input class="input" id="segredo" name="segredo" type="password" required aria-describedby="erro-segredo">
+              <button class="btn-olho" type="button" id="alternar-senha" aria-controls="segredo" aria-pressed="false" aria-label="Mostrar senha"></button>
+            </div>
+            <p class="campo__erro" id="erro-segredo"></p>
+          </div>
+          <p class="msg-formulario" id="msg-formulario" role="alert"></p>
+        </form>
+        <div class="links"><a href="#" id="link-esqueci" hidden>Esqueci minha senha</a></div>
+        <div id="bloco-google" hidden>
+          <p class="divisor">ou</p>
+          <div class="google-slot" id="google-slot"></div>
+        </div>
+        <div class="acoes">
+          <a class="btn btn--secundario" href="/cadastro" id="botao-criar-conta" hidden>Criar conta</a>
+          <button class="btn" type="submit" form="form-login" id="botao-entrar">Entrar</button>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer id="rodape"></footer>
+</body>
+</html>
