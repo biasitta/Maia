@@ -1,18 +1,24 @@
 import { icone } from '../ui/icones.js';
 import { toast } from '../ui/toast.js';
+import { criarCalendarioMensal } from '../ui/calendario-mensal.js';
 import { HUMORES, iconeDoHumor } from '../constants/humores.js';
 import { PERFIS } from '../constants/perfis.js';
 import { requisitar } from '../services/http.js';
-import { formatarDataIso, primeiroNome } from '../utils/datas.js';
-import { aplicarModoLeitura, isSomenteLeitura } from '../services/modo-leitura.js';
-import { gerarNovidades, acharProximaConsulta, NOVIDADES_CONTATO_APOIO } from '../features/painel/novidades.js';
-import { criarCalendarioEventos } from '../features/painel/calendario-eventos.js';
+import { formatarDataIso, formatarDataHora, primeiroNome } from '../utils/datas.js';
+import { aplicarModoLeitura } from '../services/modo-leitura.js';
+import { gerarNovidades, NOVIDADES_CONTATO_APOIO } from '../features/painel/novidades.js';
+import { sugerirProfissionais } from '../features/painel/sugestao-profissionais.js';
+import { registrarHumor } from '../features/diario/index.js';
+import { buscarProfissionais, criarCartaoProfissional } from '../features/profissionais/index.js';
 
 const $ = (id) => document.getElementById(id);
 const STATUS_ENCERRADOS = ['cancelado', 'cancelada', 'realizada'];
-const LIMITE_PROXIMAS = 5;
 const LIMITE_REGISTROS_RECENTES = 5;
 const hojeIso = new Date().toLocaleDateString('sv-SE');
+const estado = { consultas: [], nome: '' };
+
+const isAtiva = (consulta) => !STATUS_ENCERRADOS.includes(String(consulta.status).toLowerCase());
+const consultasDoDia = (dia) => estado.consultas.filter((c) => isAtiva(c) && c.data_agendamento === dia);
 
 function criarNovidade({ icone: nomeIcone, titulo, texto, href, rotulo }) {
   const item = document.createElement('li');
@@ -38,10 +44,10 @@ function criarBotaoHumor({ nome }) {
   botao.setAttribute('aria-pressed', 'false');
   botao.innerHTML = `${icone(iconeDoHumor(nome), 'humor-icone')}<span>${nome}</span>`;
   botao.addEventListener('click', async () => {
-    const resposta = await requisitar('/diario', { metodo: 'POST', corpo: { emocao: nome, texto: '' } });
+    const resposta = await registrarHumor({ emocao: nome, texto: '', nome: estado.nome });
     if (!resposta.ok) return toast.erro(resposta.erro);
     document.querySelectorAll('.humor-botao').forEach((b) => b.setAttribute('aria-pressed', String(b === botao)));
-    toast.sucesso(`Registrado no diário: ${nome}.`);
+    $('confirmacao-humor').textContent = `Registrado em ${formatarDataHora(resposta.registradoEm)}: ${nome}.`;
   });
   return botao;
 }
@@ -49,34 +55,44 @@ function criarBotaoHumor({ nome }) {
 function criarLinhaConsulta(consulta) {
   const item = document.createElement('li');
   item.className = 'consulta-linha';
-  item.innerHTML = '<span class="badge" data-data></span><div><strong data-prof></strong><p class="texto-suave" data-hora></p></div>';
-  item.querySelector('[data-data]').textContent = consulta.data_formatada.slice(0, 5);
+  item.innerHTML = '<span class="badge" data-hora></span><div><strong data-prof></strong><p class="texto-suave" data-tipo></p></div>';
+  item.querySelector('[data-hora]').textContent = consulta.horario;
   item.querySelector('[data-prof]').textContent = consulta.profissional_nome;
-  item.querySelector('[data-hora]').textContent = `${consulta.horario} - ${consulta.tipo_atendimento}`;
+  item.querySelector('[data-tipo]').textContent = `${consulta.tipo_atendimento} - ${consulta.status}`;
   return item;
 }
 
-function renderizarAgenda(consultas) {
-  const ativas = consultas.filter((c) => !STATUS_ENCERRADOS.includes(String(c.status).toLowerCase()));
-  const datas = new Map();
-  ativas.forEach((c) => datas.set(c.data_agendamento, (datas.get(c.data_agendamento) || 0) + 1));
-  $('calendario-painel').replaceChildren(criarCalendarioEventos({ datasComConsulta: datas, hojeIso }));
-  const proximas = ativas.filter((c) => c.data_agendamento >= hojeIso).slice(0, LIMITE_PROXIMAS);
-  $('proximas').replaceChildren(...proximas.map(criarLinhaConsulta));
-  if (proximas.length === 0) $('proximas').innerHTML = '<li class="texto-suave">Nenhuma consulta agendada.</li>';
+function mostrarConsultasDoDia(dia) {
+  const consultas = consultasDoDia(dia);
+  const isHoje = dia === hojeIso;
+  $('titulo-consultas-dia').textContent = `${isHoje ? 'Hoje' : 'Dia'}, ${formatarDataIso(dia)}`;
+  $('consultas-do-dia').replaceChildren(...consultas.map(criarLinhaConsulta));
+  if (consultas.length === 0) $('consultas-do-dia').innerHTML = '<li class="texto-suave">Nenhuma consulta neste dia.</li>';
+}
+
+function renderizarAgenda() {
+  const marcadores = new Map();
+  estado.consultas.filter(isAtiva).forEach((c) => marcadores.set(c.data_agendamento, {}));
+  const calendario = criarCalendarioMensal({
+    hojeIso,
+    aoSelecionar: mostrarConsultasDoDia,
+    descreverDia: (dia) => (consultasDoDia(dia).length > 0 ? `${consultasDoDia(dia).length} consulta(s)` : '')
+  });
+  calendario.atualizar({ marcadores, selecionada: hojeIso });
+  $('calendario-painel').replaceChildren(calendario.elemento);
+  mostrarConsultasDoDia(hojeIso);
 }
 
 function renderizarSaudacao(perfil, isContato) {
   const nome = primeiroNome(perfil.Nome);
   $('saudacao').textContent = isContato ? `Acompanhando ${nome}` : `Olá, ${nome}!`;
-  const fase = String(perfil.Fase || '').toLowerCase().startsWith('puer') ? 'Puérpera' : 'Gestante';
+  const isPuerpera = String(perfil.Fase || '').toLowerCase().startsWith('puer');
   const semanas = perfil.SemanasGestacao ? ` - ${perfil.SemanasGestacao} semanas` : '';
-  $('fase').textContent = isContato ? `Você tem acesso somente para visualização.` : `${fase}${fase === 'Gestante' ? semanas : ''}`;
+  $('fase').textContent = isContato ? 'Você tem acesso somente para visualização.' : `${isPuerpera ? 'Puérpera' : `Gestante${semanas}`}`;
 }
 
 function renderizarRegistrosRecentes(registros) {
   const lista = $('registros-recentes');
-  if (!lista) return;
   const recentes = registros.slice(0, LIMITE_REGISTROS_RECENTES);
   lista.replaceChildren(...recentes.map((r) => {
     const item = document.createElement('li');
@@ -84,11 +100,19 @@ function renderizarRegistrosRecentes(registros) {
     if (r.emocao) item.dataset.humor = r.emocao;
     item.innerHTML = `${icone(r.emocao ? iconeDoHumor(r.emocao) : 'pencil', 'humor-icone')}<div><p><strong data-e></strong> <span class="texto-suave" data-d></span></p><p class="post__texto" data-t></p></div>`;
     item.querySelector('[data-e]').textContent = r.emocao || 'Anotação';
-    item.querySelector('[data-d]').textContent = formatarDataIso(r.data_registro);
+    item.querySelector('[data-d]').textContent = `${formatarDataIso(r.data_iso)}${r.hora ? ` às ${r.hora}` : ''}`;
     item.querySelector('[data-t]').textContent = r.texto || '';
     return item;
   }));
   if (recentes.length === 0) lista.innerHTML = '<li class="estado-vazio">Ainda não há registros no diário.</li>';
+}
+
+async function renderizarProfissionais(fase) {
+  const resposta = await buscarProfissionais();
+  const lista = $('profissionais-painel');
+  if (!resposta.ok) return (lista.innerHTML = '<li class="estado-vazio">Não foi possível carregar os profissionais agora.</li>');
+  lista.replaceChildren(...sugerirProfissionais(resposta.dados, fase).map(criarCartaoProfissional));
+  if (resposta.dados.length === 0) lista.innerHTML = '<li class="estado-vazio">Ainda não há profissionais cadastrados.</li>';
 }
 
 async function iniciar() {
@@ -99,19 +123,20 @@ async function iniciar() {
     isContato ? requisitar('/diario') : Promise.resolve({ ok: true, dados: [] })
   ]);
   if (!perfil.ok) return toast.erro(perfil.erro);
-  const listaConsultas = consultas.ok && Array.isArray(consultas.dados) ? consultas.dados : [];
+  estado.nome = perfil.dados.Nome || '';
+  estado.consultas = consultas.ok && Array.isArray(consultas.dados) ? consultas.dados : [];
 
   renderizarSaudacao(perfil.dados, isContato);
-  renderizarAgenda(listaConsultas);
+  renderizarAgenda();
   if (isContato) {
     renderizarRegistrosRecentes(Array.isArray(diario.dados) ? diario.dados : []);
     $('novidades').replaceChildren(...NOVIDADES_CONTATO_APOIO.map(criarNovidade));
   } else {
     $('opcoes-humor').replaceChildren(...HUMORES.map(criarBotaoHumor));
-    $('novidades').replaceChildren(...gerarNovidades({ perfil: perfil.dados, consultas: listaConsultas, hojeIso }).map(criarNovidade));
+    $('novidades').replaceChildren(...gerarNovidades({ perfil: perfil.dados, consultas: estado.consultas, hojeIso }).map(criarNovidade));
+    renderizarProfissionais(perfil.dados.Fase);
   }
   aplicarModoLeitura();
-  if (!acharProximaConsulta(listaConsultas, hojeIso) && isSomenteLeitura()) $('proximas').dataset.vazio = 'true';
 }
 
 iniciar();

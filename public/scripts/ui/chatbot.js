@@ -1,5 +1,6 @@
 import { icone } from './icones.js';
 import { perguntarAssistente } from '../services/chatbot.js';
+import { EVENTO_ASSISTENTE } from '../services/assistente.js';
 
 const SAUDACAO = 'Olá! Sou a Camila, assistente virtual da Mmaia. Como posso ajudar hoje?';
 
@@ -37,6 +38,7 @@ export function criarChatbot() {
   const lista = painel.querySelector('.chat__lista');
   const entrada = painel.querySelector('.chat__entrada');
   adicionarMensagem(lista, SAUDACAO, 'camila');
+  let contexto = '';
 
   async function enviar(evento) {
     evento.preventDefault();
@@ -45,7 +47,7 @@ export function criarChatbot() {
     adicionarMensagem(lista, texto, 'usuario');
     entrada.value = '';
     const aguardando = adicionarMensagem(lista, 'Camila está digitando...', 'camila');
-    aguardando.textContent = await perguntarAssistente(texto);
+    aguardando.textContent = await perguntarAssistente(texto, contexto);
     lista.scrollTop = lista.scrollHeight;
   }
 
@@ -57,6 +59,13 @@ export function criarChatbot() {
   painel.querySelector('form').addEventListener('submit', enviar);
   painel.querySelector('.chat__fechar').addEventListener('click', fechar);
   painel.addEventListener('keydown', (e) => e.key === 'Escape' && fechar());
+
+  /** O assistente puxa conversa (por exemplo, depois de um registro difícil no diário). */
+  window.addEventListener(EVENTO_ASSISTENTE, ({ detail }) => {
+    adicionarMensagem(lista, detail.texto, 'camila');
+    contexto = detail.contexto || '';
+    painel.hidden = false;
+  });
 
   return {
     alternar() {

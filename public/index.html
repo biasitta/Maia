@@ -5,17 +5,17 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Maia - Rede de Apoio Materno</title>
-    <link rel="icon" href="img/maiaFavicon.png" type="image/png">
-    <link rel="stylesheet" href="style/style.css">
+    <link rel="icon" href="/img/maiaFavicon.png" type="image/png">
+    <link rel="stylesheet" href="/style/style.css">
 
-    <link rel="stylesheet" href="./style/responsivo.css">
-    <script src="./js/script.js"></script>
+    <link rel="stylesheet" href="/style/responsivo.css">
     
     <!-- Ícones FontAwesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <script src="/js/acessibilidade.js"></script>
-    <script src="/js/apoio-readonly.js"></script>
     
+    <link rel="stylesheet" href="/styles/tokens.css">
+    <link rel="stylesheet" href="/styles/app.css">
+    <script type="module" src="/scripts/pages/inicio.js"></script>
 </head>
 
 <body>
@@ -32,17 +32,10 @@
             </nav>
 
             <div class="nav-cta">
-                <a href="#" id="btnEntrar" class="btn btn-outline">Entrar</a>
+                <a href="/acesso" class="btn btn-outline">Entrar</a>
                 <a href="/cadastro" class="btn btn-filled">Cadastre-se</a>
             </div>
 
-            <!--foto de perfil-->
-            <div class="header-side" style="display: flex; justify-content: center; align-items: center;">
-                <a href="/perfil">
-                    <img src="./img/perfil.jpg" class="user-icon" id="foto-cabecalho" alt="Perfil"
-                        style="width: 60px; height: 60px; object-fit: cover; border-radius: 50%; border: 3px solid #8B4513;">
-                </a>
-            </div>
         </div>
     </header>
 
@@ -61,11 +54,11 @@
         <div class="hero-visual">
             <div class="stat-card">
                 <strong>Diário Emocional</strong>
-                <span>Registre sentimentos e acompanhe seu nível de risco emocional dia após dia.</span>
+                <span>Registre como você se sente e acompanhe suas emoções dia após dia.</span>
             </div>
             <div class="stat-card">
                 <strong>Contato de Emergência</strong>
-                <span>Alguém da sua confiança é avisado automaticamente quando você mais precisa.</span>
+                <span>Uma pessoa de confiança acompanha o seu painel, somente para leitura.</span>
             </div>
             <div class="stat-card">
                 <strong>Profissionais Indicados</strong>
@@ -174,164 +167,20 @@
         </div>
     </section>
 
-    <!-- ===================== BLOCO DE INTERFACE DA REDE DE APOIO ===================== -->
+    <!-- ===================== REDE DE APOIO ===================== -->
     <section id="rede-apoio" class="rede-apoio-block">
         <div class="section-heading">
             <span class="eyebrow">Conexões Locais</span>
-            <h2 style="color: #7f5539;">Rede de Apoio Interativa</h2>
-            <p>Encontre voluntários e apoiadores próximos dispostos a ajudar no seu dia a dia durante o pós-parto.</p>
+            <h2 style="color: #7f5539;">Rede de Apoio</h2>
+            <p>Encontre hospitais, maternidades, unidades de saúde e serviços de acolhimento no mapa, e peça o apoio de voluntárias da sua região.</p>
         </div>
-
-        <!-- Filtros e Busca -->
-        <div class="rede-filters">
-            <div style="position: relative; flex: 1; max-width: 380px; min-width: 240px;">
-                <i class="fa-solid fa-magnifying-glass"
-                    style="position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: #9c6644;"></i>
-                <input type="text" id="inputBuscaRede" class="rede-search-input"
-                    placeholder="Buscar por nome, bairro ou tipo de ajuda..." style="padding-left: 38px; width: 100%;">
-            </div>
-
-            <select id="selectTipoAjuda" class="rede-filter-select">
-                <option value="">Todas as categorias de ajuda</option>
-                <option value="bebe">Cuidados com o bebê</option>
-                <option value="domestico">Apoio doméstico</option>
-                <option value="noturno">Acompanhamento noturno</option>
-                <option value="escuta">Escuta empática / Conversa</option>
-            </select>
-
-            <select id="selectDistancia" class="rede-filter-select">
-                <option value="">Qualquer distância</option>
-                <option value="2">Até 2 km</option>
-                <option value="3">Até 3 km</option>
-                <option value="5">Até 5 km</option>
-            </select>
+        <div class="hero-buttons" style="justify-content: center;">
+            <a href="/redeapoio.html" class="btn btn-filled">Ver a rede de apoio</a>
+            <a href="/cadastro" class="btn btn-outline">Criar minha conta</a>
         </div>
-
-        <!-- Grid de Voluntários da Rede de Apoio -->
-        <div class="rede-grid" id="gridVoluntarios">
-            <!-- Card 1 -->
-            <div class="voluntario-card" data-categoria="bebe" data-distancia="2.4">
-                <div>
-                    <div class="voluntario-header">
-                        <div class="voluntario-avatar">CM</div>
-                        <div class="voluntario-info">
-                            <h4>Cláudia Martins</h4>
-                            <span><i class="fa-solid fa-location-dot"></i> 2.4 km de distância · Centro</span>
-                            <div class="stars" style="color: #f39c12; font-size: 13px; margin-top: 2px;">(4.9)
-                            </div>
-                        </div>
-                    </div>
-                    <div class="voluntario-body">
-                        <p>Mãe de 2 filhos, voluntária para auxiliar com cuidados básicos do recém-nascido e
-                            proporcionar um momento de descanso para a mãe.</p>
-                        <div class="voluntario-tags">
-                            <span class="badge-tipo">Cuidados com o bebê</span>
-                            <span class="badge-tipo">Primeiros cuidados</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="voluntario-footer">
-                    <span class="status-badge">Disponível hoje</span>
-                    <button class="btn btn-filled" style="padding: 6px 14px; font-size: 13px;"
-                        onclick="solicitarApoio('Cláudia Martins')">
-                        <i class="fa-regular fa-paper-plane"></i> Conectar
-                    </button>
-                </div>
-            </div>
-
-            <!-- Card 2 -->
-            <div class="voluntario-card" data-categoria="domestico" data-distancia="4.1">
-                <div>
-                    <div class="voluntario-header">
-                        <div class="voluntario-avatar">RS</div>
-                        <div class="voluntario-info">
-                            <h4>Renata Souza</h4>
-                            <span><i class="fa-solid fa-location-dot"></i> 4.1 km de distância · Jd. das Flores</span>
-                            <div class="stars" style="color: #f39c12; font-size: 13px; margin-top: 2px;">(4.8)
-                            </div>
-                        </div>
-                    </div>
-                    <div class="voluntario-body">
-                        <p>Ofereço apoio na organização da casa, pequenos serviços domésticos e rotina de refeições
-                            leves para a puérpera.</p>
-                        <div class="voluntario-tags">
-                            <span class="badge-tipo">Apoio doméstico</span>
-                            <span class="badge-tipo">Organização</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="voluntario-footer">
-                    <span class="status-badge">Disponível esta semana</span>
-                    <button class="btn btn-filled" style="padding: 6px 14px; font-size: 13px;"
-                        onclick="solicitarApoio('Renata Souza')">
-                        <i class="fa-regular fa-paper-plane"></i> Conectar
-                    </button>
-                </div>
-            </div>
-
-            <!-- Card 3 -->
-            <div class="voluntario-card" data-categoria="noturno" data-distancia="1.8">
-                <div>
-                    <div class="voluntario-header">
-                        <div class="voluntario-avatar">JA</div>
-                        <div class="voluntario-info">
-                            <h4>Juliana Alves</h4>
-                            <span><i class="fa-solid fa-location-dot"></i> 1.8 km de distância · Vila Nova</span>
-                            <div class="stars" style="color: #f39c12; font-size: 13px; margin-top: 2px;">(5.0)
-                            </div>
-                        </div>
-                    </div>
-                    <div class="voluntario-body">
-                        <p>Doula e mãe experiente. Disponível para suporte noturno, auxílio na amamentação e acolhimento
-                            nas madrugadas mais difíceis.</p>
-                        <div class="voluntario-tags">
-                            <span class="badge-tipo">Acompanhamento noturno</span>
-                            <span class="badge-tipo">Amamentação</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="voluntario-footer">
-                    <span class="status-badge">Disponível finais de semana</span>
-                    <button class="btn btn-filled" style="padding: 6px 14px; font-size: 13px;"
-                        onclick="solicitarApoio('Juliana Alves')">
-                        <i class="fa-regular fa-paper-plane"></i> Conectar
-                    </button>
-                </div>
-            </div>
-
-            <!-- Card 4 -->
-            <div class="voluntario-card" data-categoria="escuta" data-distancia="3.0">
-                <div>
-                    <div class="voluntario-header">
-                        <div class="voluntario-avatar">MB</div>
-                        <div class="voluntario-info">
-                            <h4>Mariana Barbosa</h4>
-                            <span><i class="fa-solid fa-location-dot"></i> 3.0 km de distância · Bela Vista</span>
-                            <div class="stars" style="color: #f39c12; font-size: 13px; margin-top: 2px;">(4.9)
-                            </div>
-                        </div>
-                    </div>
-                    <div class="voluntario-body">
-                        <p>Acolhimento emocional, rodas de conversa e escuta atenta para puérperas que precisam trocar
-                            experiências sem julgamentos.</p>
-                        <div class="voluntario-tags">
-                            <span class="badge-tipo">Escuta empática</span>
-                            <span class="badge-tipo">Apoio Emocional</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="voluntario-footer">
-                    <span class="status-badge">Disponível hoje</span>
-                    <button class="btn btn-filled" style="padding: 6px 14px; font-size: 13px;"
-                        onclick="solicitarApoio('Mariana Barbosa')">
-                        <i class="fa-regular fa-paper-plane"></i> Conectar
-                    </button>
-                </div>
-            </div>
-        </div>
+        <p style="text-align: center; margin-top: 16px;">Precisa de ajuda agora? Ligue <strong>192</strong> (SAMU), <strong>188</strong> (CVV, apoio emocional 24 horas) ou <strong>180</strong> (violência contra a mulher).</p>
     </section>
 
-    <!-- ===================== DICAS ===================== -->
     <section id="dicas">
         <div class="section-heading">
             <span class="eyebrow">Cuidando de você</span>
@@ -424,7 +273,7 @@
                     <div class="profile-info">
                         <h4>Cláudia Martins</h4>
                         <span>Cuidados com o bebê · 2,4 km de distância</span>
-                        <div class="stars"></div>
+                        <div class="stars">★★★★★</div>
                     </div>
                 </div>
                 <div class="profile-card">
@@ -432,7 +281,7 @@
                     <div class="profile-info">
                         <h4>Renata Souza</h4>
                         <span>Apoio doméstico · 4,1 km de distância</span>
-                        <div class="stars"></div>
+                        <div class="stars">★★★★</div>
                     </div>
                 </div>
                 <div class="profile-card">
@@ -440,7 +289,7 @@
                     <div class="profile-info">
                         <h4>Juliana Alves</h4>
                         <span>Acompanhamento noturno · 1,8 km de distância</span>
-                        <div class="stars"></div>
+                        <div class="stars">★★★★★</div>
                     </div>
                 </div>
             </div>
@@ -491,139 +340,7 @@
     </section>
 
     <!-- ===================== MODAL SELEÇÃO DE PERFIL ===================== -->
-    <div class="modal-overlay" id="modalPerfil">
-        <div class="selection-card">
-            <button class="modal-close" id="btnCloseModal">&times;</button>
-            <div class="selection-header">
-                <h2>Acesso ao Portal Maia</h2>
-            </div>
-            <div class="selection-body">
-                <div class="section-heading">
-                    <span class="eyebrow">Múltiplos Perfis Detectados</span>
-                    <h1>Escolha o perfil de acesso</h1>
-                    <p>Selecione com qual nível de permissão você gostaria de navegar no sistema neste momento.</p>
-                </div>
-
-                <div class="profiles-container">
-                    <!-- Perfil 1: Profissional -->
-                    <div class="profile-option">
-                        <div class="icon-wrapper">
-                            <i class="fa-solid fa-user-shield"></i>
-                        </div>
-                        <span class="tag-badge tag-profissional">SAÚDE</span>
-                        <h3>Profissional</h3>
-                        <p>Acesso exclusivos dos profissionais da saúde.
-                            tendo acesso ás consultas e pontuarios médicos.</p>
-                        <a href="/login-profissional" class="btn btn-filled">Entrar como Profissional</a>
-                    </div>
-
-                    <div class="separator-or">OU</div>
-
-                    <!-- Perfil 2: Usuário -->
-                    <div class="profile-option">
-                        <div class="icon-wrapper">
-                            <i class="fa-solid fa-user"></i>
-                        </div>
-                        <span class="tag-badge tag-user">PADRÃO</span>
-                        <h3>Usuário</h3>
-                        <p>Acesso regular às funcionalidades operacionais e rotinas do dia a dia.</p>
-                        <a href="/login" class="btn btn-outline">Entrar como Usuário</a>
-                    </div>
-
-                    <div class="separator-or">OU</div>
-
-                    <!-- Perfil 3: Rede de Apoio -->
-                    <div class="profile-option">
-                        <div class="icon-wrapper">
-                            <i class="fa-solid fa-hands-holding-child"></i>
-                        </div>
-                        <span class="tag-badge tag-apoio">APOIO</span>
-                        <h3>Rede de Apoio</h3>
-                        <p>Acesso dedicado para voluntários e apoiadores cadastrados na comunidade.</p>
-                        <a href="/login-rede-apoio" class="btn btn-outline">Entrar como Apoio</a>
-                    </div>
-
-                    <div class="separator-or">OU</div>
-
-                    <!-- Perfil 4: Contato de Apoio -->
-                    <div class="profile-option">
-                        <div class="icon-wrapper">
-                            <i class="fa-solid fa-key"></i>
-                        </div>
-                        <span class="tag-badge tag-contato">CHAVE</span>
-                        <h3>Contato de Apoio</h3>
-                        <p>Acesso rápido via e-mail e chave de acesso de 10 dígitos para acompanhamento.</p>
-                        <a href="/login-contato-apoio" class="btn btn-outline">Entrar com Chave</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- ===================== FOOTER ===================== -->
-    <footer style="background-color: #7f5539; color: #fff; padding: 30px 20px; text-align: center; margin-top: 50px;">
-        <p>&copy; 2026 Maia - Rede de Apoio Materno. Todos os direitos reservados.</p>
-    </footer>
-
-    <!-- ===================== SCRIPTS ===================== -->
-    <script>
-        // Abrir e Fechar Modal de Login
-        const btnEntrar = document.getElementById('btnEntrar');
-        const modalPerfil = document.getElementById('modalPerfil');
-        const btnCloseModal = document.getElementById('btnCloseModal');
-
-        btnEntrar.addEventListener('click', (e) => {
-            e.preventDefault();
-            modalPerfil.classList.add('active');
-        });
-
-        btnCloseModal.addEventListener('click', () => {
-            modalPerfil.classList.remove('active');
-        });
-
-        modalPerfil.addEventListener('click', (e) => {
-            if (e.target === modalPerfil) {
-                modalPerfil.classList.remove('active');
-            }
-        });
-
-        // Solicitar Apoio
-        function solicitarApoio(nome) {
-            alert(`Sua solicitação de conexão com ${nome} foi enviada com sucesso! Em breve o voluntário entrará em contato.`);
-        }
-
-        // Filtros da Rede de Apoio
-        const inputBusca = document.getElementById('inputBuscaRede');
-        const selectTipo = document.getElementById('selectTipoAjuda');
-        const selectDistancia = document.getElementById('selectDistancia');
-        const cards = document.querySelectorAll('.voluntario-card');
-
-        function filtrarVoluntarios() {
-            const texto = inputBusca.value.toLowerCase();
-            const tipo = selectTipo.value;
-            const distMax = parseFloat(selectDistancia.value) || Infinity;
-
-            cards.forEach(card => {
-                const infoText = card.textContent.toLowerCase();
-                const categoriaCard = card.getAttribute('data-categoria');
-                const distanciaCard = parseFloat(card.getAttribute('data-distancia'));
-
-                const atendeTexto = infoText.includes(texto);
-                const atendeTipo = !tipo || categoriaCard === tipo;
-                const atendeDistancia = distanciaCard <= distMax;
-
-                if (atendeTexto && atendeTipo && atendeDistancia) {
-                    card.style.display = 'flex';
-                } else {
-                    card.style.display = 'none';
-                }
-            });
-        }
-
-        inputBusca.addEventListener('input', filtrarVoluntarios);
-        selectTipo.addEventListener('change', filtrarVoluntarios);
-        selectDistancia.addEventListener('change', filtrarVoluntarios);
-    </script>
+    <footer id="rodape"></footer>
 </body>
 
 </html>

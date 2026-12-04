@@ -9,3 +9,11 @@ export function formatarDataIso(valor) {
 export function primeiroNome(nomeCompleto = '') {
   return String(nomeCompleto).trim().split(/\s+/)[0] || '';
 }
+
+const formatoHora = new Intl.DateTimeFormat('pt-BR', { hour: '2-digit', minute: '2-digit' });
+
+/** "03/12/2026 às 19:42" a partir de um Date. */
+export function formatarDataHora(data) {
+  const dataIso = data.toLocaleDateString('sv-SE');
+  return `${formatarDataIso(dataIso)} às ${formatoHora.format(data)}`;
+}

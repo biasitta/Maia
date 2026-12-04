@@ -31,12 +31,19 @@
                     <h2 id="titulo-checkin">Como você está se sentindo hoje?</h2>
                     <p class="texto-suave">Um registro rápido já entra no seu diário emocional.</p>
                     <div class="humores-rapidos" id="opcoes-humor"></div>
+                    <p class="confirmacao" id="confirmacao-humor" role="status" aria-live="polite"></p>
                 </section>
                 <section class="card stack" aria-labelledby="titulo-agenda">
                     <h2 id="titulo-agenda">Sua agenda</h2>
+                    <p class="legenda"><span class="legenda__ponto"></span> Dia com consulta. Toque em um dia para ver os detalhes.</p>
                     <div id="calendario-painel"></div>
-                    <h3>Próximas consultas</h3>
-                    <ul class="stack lista-limpa" id="proximas"></ul>
+                    <h3 id="titulo-consultas-dia"></h3>
+                    <ul class="stack lista-limpa" id="consultas-do-dia" aria-live="polite"></ul>
+                </section>
+                <section class="painel-largo secao" aria-labelledby="titulo-profissionais">
+                    <h2 id="titulo-profissionais">Profissionais para você</h2>
+                    <ul class="grid-cartoes lista-limpa" id="profissionais-painel"></ul>
+                    <p><a href="/profissionais.html">Ver todos os profissionais</a></p>
                 </section>
                 <section class="painel-largo secao" aria-labelledby="titulo-novidades">
                     <h2 id="titulo-novidades">Novidades para você</h2>

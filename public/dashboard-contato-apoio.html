@@ -29,9 +29,10 @@
             <div class="painel-grade">
                 <section class="card stack" aria-labelledby="titulo-agenda">
                     <h2 id="titulo-agenda">Agenda</h2>
+                    <p class="legenda"><span class="legenda__ponto"></span> Dia com consulta. Toque em um dia para ver os detalhes.</p>
                     <div id="calendario-painel"></div>
-                    <h3>Próximas consultas</h3>
-                    <ul class="stack lista-limpa" id="proximas"></ul>
+                    <h3 id="titulo-consultas-dia"></h3>
+                    <ul class="stack lista-limpa" id="consultas-do-dia" aria-live="polite"></ul>
                 </section>
                 <section class="stack" aria-labelledby="titulo-registros">
                     <h2 id="titulo-registros">Como ela tem se sentido</h2>

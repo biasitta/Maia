@@ -78,7 +78,6 @@ backend.use(
 // index:false garante que um index.html antigo esquecido em public/ nunca sobreponha a rota "/".
 backend.use(express.static(path.join(__dirname, "public"), { index: false }));
 
-backend.get("/index.html", (req, res) => res.redirect("/"));
 
 // ===================== PROTEÇÃO DE LOGIN =====================
 
@@ -125,7 +124,7 @@ backend.use("/dados/mural", muralRotas);
 
 backend.post("/dados/chatbot", async (req, res) => {
   try {
-    const { mensagem, profissional, especialidade } = req.body;
+    const { mensagem, profissional, especialidade, contexto } = req.body;
 
     if (!mensagem) {
       return res.status(400).json({
@@ -138,6 +137,9 @@ backend.post("/dados/chatbot", async (req, res) => {
         resposta: "O serviço de inteligência artificial está temporariamente indisponível."
       });
     }
+
+    const TAMANHO_MAXIMO_CONTEXTO = 400;
+    const contextoSeguro = String(contexto || "").slice(0, TAMANHO_MAXIMO_CONTEXTO);
 
     const nomeProf =
       profissional || "Profissional de Saúde Maia Care";
@@ -154,7 +156,8 @@ Diretrizes:
 - Utilize tom acolhedor, empático, seguro e profissional.
 - Seja objetivo e conciso, com no máximo 1 a 3 parágrafos curtos.
 - Forneça orientações responsáveis em saúde materno-infantil.
-- Explique que orientações por chat não substituem consultas presenciais ou atendimento de emergência.`;
+- Explique que orientações por chat não substituem consultas presenciais ou atendimento de emergência.
+- Se a pessoa falar em se machucar, desistir ou não aguentar mais, acolha com carinho, não minimize e oriente a ligar para o CVV (188, 24 horas, gratuito) ou para o SAMU (192).${contextoSeguro ? `\n\nContexto desta conversa: ${contextoSeguro}` : ""}`;
 
     const model = genAI.getGenerativeModel({
       model: "gemini-1.5-flash",
@@ -204,6 +207,10 @@ Diretrizes:
 // ===================== PÁGINAS PÚBLICAS =====================
 
 backend.get("/", (req, res) => {
+  res.sendFile(path.join(__dirname, "public", "index.html"));
+});
+
+backend.get("/acesso", (req, res) => {
   res.sendFile(path.join(__dirname, "public", "selecao-perfil.html"));
 });
 

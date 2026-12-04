@@ -24,22 +24,36 @@
         <main class="conteudo" id="conteudo">
             <div class="pagina-titulo">
                 <h1>Diário emocional</h1>
-                <p>Um espaço só seu. Registre como você se sente, no seu ritmo.</p>
+                <p>Um espaço só seu. Você pode ler os dias anteriores, mas só escreve e edita no dia de hoje.</p>
             </div>
-            <form id="form-diario" class="card stack" novalidate>
-                <fieldset class="humores" id="opcoes-humor">
-                    <legend class="secao-legenda"><h2>Como você está hoje?</h2></legend>
-                </fieldset>
-                <div class="campo">
-                    <label for="texto">Quer escrever mais alguma coisa? (opcional)</label>
-                    <textarea class="input" id="texto" maxlength="1000" data-edita></textarea>
+            <div class="duas-colunas">
+                <div class="coluna">
+                    <section class="card stack" aria-labelledby="titulo-historico">
+                        <h2 id="titulo-historico">Seu histórico</h2>
+                        <p class="legenda"><span class="legenda__ponto"></span> Dia com registro (a cor mostra o último humor)</p>
+                        <div id="calendario-diario"></div>
+                    </section>
                 </div>
-                <div><button class="btn" type="submit" id="botao-salvar" data-edita>Salvar no diário</button></div>
-            </form>
-            <section class="secao" aria-labelledby="titulo-historico">
-                <h2 id="titulo-historico">Seu histórico</h2>
-                <ul class="historico" id="historico"></ul>
-            </section>
+                <div class="coluna">
+                    <section class="stack" aria-labelledby="titulo-dia">
+                        <h2 id="titulo-dia"></h2>
+                        <p class="aviso-leitura" id="aviso-dia" role="status" hidden></p>
+                        <form id="form-diario" class="card stack" novalidate>
+                            <div class="stack">
+                                <fieldset class="humores" id="opcoes-humor">
+                                    <legend class="secao-legenda"><h3>Como você está hoje?</h3></legend>
+                                </fieldset>
+                                <div class="campo">
+                                    <label for="texto">Quer escrever mais alguma coisa? (opcional)</label>
+                                    <textarea class="input" id="texto" maxlength="1000" data-edita></textarea>
+                                </div>
+                                <div><button class="btn" type="submit" id="botao-salvar" data-edita>Salvar no diário</button></div>
+                            </div>
+                        </form>
+                        <ul class="historico" id="registros-dia"></ul>
+                    </section>
+                </div>
+            </div>
         </main>
         <footer id="rodape"></footer>
     </div>

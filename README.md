@@ -67,6 +67,14 @@ tests/         node --test
 ```
 Regra: uma feature só importa de outra pela interface pública (`features/profissionais/index.js`).
 
+## Diário e acompanhamento
+O diário grava a data e a hora (horário de Brasília) de cada registro (`database/migracao-diario-hora.sql`; sem a coluna
+`hora_registro` o diário continua funcionando, só sem a hora). Só os registros do dia atual podem ser criados ou
+editados; dias anteriores e futuros são somente leitura, também no servidor.
+Depois de cada registro, `features/diario/acompanhamento.js` decide se o assistente deve puxar conversa:
+humor difícil (tristeza, solidão, ansiedade etc.), três registros difíceis em cinco dias, ou frases de risco no texto
+(com orientação ao CVV 188 e ao SAMU 192). Não faz diagnóstico; só reage ao que a pessoa registrou.
+
 ## Telas e perfis
 - **Usuária:** painel, agendamentos, diário, mural, profissionais, rede de apoio (mapa), telemedicina, perfil.
 - **Contato de apoio:** painel, diário, mural e perfil em modo **somente leitura**. O bloqueio real é do servidor

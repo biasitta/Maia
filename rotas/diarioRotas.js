@@ -9,4 +9,7 @@ router.post("/", DiarioController.salvar);
 // Rota para listar o histórico do diário do usuário
 router.get("/", DiarioController.listar);
 
+// Rota para alterar um registro (somente os de hoje)
+router.put("/:id", DiarioController.atualizar);
+
 export default router;

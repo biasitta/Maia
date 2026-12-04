@@ -53,7 +53,7 @@ textarea.input { min-height: 7rem; resize: vertical; }
 select.input { appearance: auto; }
 
 /* Humor */
-.humores { display: grid; gap: var(--esp-2); grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr)); border: 0; padding: 0; }
+.humores { display: grid; gap: var(--esp-2); grid-template-columns: repeat(auto-fit, minmax(8.75rem, 1fr)); border: 0; padding: 0; }
 .humor { display: grid; justify-items: center; gap: var(--esp-1); padding: var(--esp-3); border: 2px solid var(--cor-borda); border-radius: var(--raio-md); background: var(--cor-superficie); cursor: pointer; position: relative; font-weight: 600; }
 .humor input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
 .humor:has(input:checked) { border-color: var(--cor-primaria); background: var(--cor-elemento); outline: 2px solid var(--cor-primaria); }
@@ -103,7 +103,7 @@ p .icone { display: inline-block; vertical-align: -0.35em; }
 /* Painel */
 .painel-grade { display: grid; gap: var(--esp-4); }
 @media (min-width: 64rem) { .painel-grade { grid-template-columns: 1.2fr 1fr; align-items: start; } .painel-grade .painel-largo { grid-column: 1 / -1; } }
-.humores-rapidos { display: grid; gap: var(--esp-2); grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr)); }
+.humores-rapidos { display: grid; gap: var(--esp-2); grid-template-columns: repeat(auto-fit, minmax(8.75rem, 1fr)); }
 .humor-botao { font: inherit; color: var(--cor-texto); }
 .humor-botao[aria-pressed="true"] { background: var(--humor-fundo, var(--cor-elemento)); border-color: var(--humor-cor, var(--cor-primaria)); outline: 2px solid var(--humor-cor, var(--cor-primaria)); text-decoration: underline; text-underline-offset: 0.25em; }
 .dia--leitura { display: grid; place-items: center; position: relative; min-height: 2.5rem; border-radius: var(--raio-md); }
@@ -131,3 +131,18 @@ p .icone { display: inline-block; vertical-align: -0.35em; }
 }
 .humor > span { font-size: 0.9rem; text-align: center; overflow-wrap: anywhere; }
 .agendar h2 { color: var(--cor-primaria); }
+
+/* Calendário mensal (painel e diário) */
+.dia { position: relative; }
+.dia[data-marca="true"] { font-weight: 800; background: var(--cor-elemento); }
+.dia[data-marca="true"]::after { content: ""; position: absolute; left: 50%; bottom: 5px; width: 8px; height: 8px; border-radius: 50%; transform: translateX(-50%); background: var(--humor-cor, var(--cor-primaria)); }
+.dia[aria-pressed="true"][data-marca="true"]::after { background: var(--cor-texto-sobre-primaria); }
+.legenda { display: flex; align-items: center; gap: var(--esp-2); color: var(--cor-texto-suave); font-size: var(--texto-pequeno); }
+.legenda__ponto { width: 10px; height: 10px; border-radius: 50%; background: var(--cor-primaria); flex: none; }
+
+/* Duas colunas simples (diário, painel) */
+.duas-colunas { display: grid; gap: var(--esp-6); }
+.coluna { display: grid; gap: var(--esp-4); align-content: start; min-width: 0; }
+@media (min-width: 64rem) { .duas-colunas { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: var(--esp-8); align-items: start; } }
+.confirmacao { font-weight: 600; min-height: 1.5rem; }
+.confirmacao:empty { display: none; }
