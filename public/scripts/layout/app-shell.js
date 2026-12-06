@@ -23,7 +23,7 @@ function montarCabecalho({ perfil, pagina }) {
   destino.className = 'app-cabecalho';
   destino.innerHTML = `
     <div class="app-cabecalho__interno">
-      <a class="app-marca" href="${itens[0].href}">Mmaia Brasil</a>
+      <a class="app-marca" href="${itens[0].href}">Maia</a>
       <button type="button" class="app-menu-botao" aria-expanded="false" aria-controls="app-nav">
         ${icone('menu')}<span>Menu</span></button>
       <nav id="app-nav" class="app-nav" aria-label="Navegação principal"><ul></ul></nav>
@@ -41,8 +41,19 @@ async function sair() {
   }
 }
 
+/** Mostra no item "Assistente" quantas mensagens novas existem (número + texto para leitor de tela). */
+function atualizarSeloAssistente(cabecalho, quantidade) {
+  const botao = cabecalho.querySelector('[data-acao="assistente"]');
+  if (!botao) return;
+  botao.querySelector('.app-nav__selo')?.remove();
+  botao.removeAttribute('aria-label');
+  if (quantidade === 0) return;
+  botao.setAttribute('aria-label', `Assistente, ${quantidade} mensagem(ns) nova(s)`);
+  botao.insertAdjacentHTML('beforeend', `<span class="app-nav__selo" aria-hidden="true">${quantidade}</span>`);
+}
+
 function ligarAcoes(cabecalho) {
-  const chat = criarChatbot();
+  const chat = criarChatbot({ aoMudarNaoLidas: (quantidade) => atualizarSeloAssistente(cabecalho, quantidade) });
   const botaoMenu = cabecalho.querySelector('.app-menu-botao');
   const nav = cabecalho.querySelector('.app-nav');
   botaoMenu.addEventListener('click', () => {

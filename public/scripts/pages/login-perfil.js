@@ -126,7 +126,7 @@ function abrirRecuperacaoSenha() {
 }
 
 function preencherPerfil(perfil) {
-  document.title = `${perfil.nome} | Mmaia Brasil`;
+  document.title = `${perfil.nome} | Maia`;
   $('titulo-form').textContent = perfil.id === 'contato_apoio' ? 'Acessar' : 'Login';
   $('icone-perfil').innerHTML = icone(perfil.icone);
   $('titulo-login').textContent = perfil.titulo;

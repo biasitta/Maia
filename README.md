@@ -75,6 +75,16 @@ Depois de cada registro, `features/diario/acompanhamento.js` decide se o assiste
 humor difícil (tristeza, solidão, ansiedade etc.), três registros difíceis em cinco dias, ou frases de risco no texto
 (com orientação ao CVV 188 e ao SAMU 192). Não faz diagnóstico; só reage ao que a pessoa registrou.
 
+## Avaliações das consultas
+Depois que a consulta acontece (ou é marcada como Realizada), a usuária pode avaliar de 1 a 5 e deixar um comentário
+(`POST /cliente/avaliacao`, uma avaliação por consulta, tabela `avaliacao_consulta` em `database/migracao-avaliacoes.sql`).
+A média recalcula `profissional.avaliacao`, aparece nos cartões e no "Saiba mais" (comentários sem identificar a autora)
+e o próprio profissional vê tudo na aba "Avaliações" do painel. Sem a tabela, o sistema funciona sem avaliações.
+
+## Mapa
+A busca de hospitais, unidades de saúde e serviços sociais passa por `GET /dados/locais` (servidor -> Overpass, com dois
+servidores públicos de reserva e cache de 10 minutos), para não depender do navegador da usuária.
+
 ## Telas e perfis
 - **Usuária:** painel, agendamentos, diário, mural, profissionais, rede de apoio (mapa), telemedicina, perfil.
 - **Contato de apoio:** painel, diário, mural e perfil em modo **somente leitura**. O bloqueio real é do servidor

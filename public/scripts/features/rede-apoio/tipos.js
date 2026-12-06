@@ -3,14 +3,11 @@ export const TIPOS_LOCAL = Object.freeze({
   saude: { id: 'saude', rotulo: 'Unidades de saúde', sigla: 'S' },
   mental: { id: 'mental', rotulo: 'Saúde mental', sigla: 'M' },
   social: { id: 'social', rotulo: 'Assistência social', sigla: 'A' },
-  voluntaria: { id: 'voluntaria', rotulo: 'Voluntárias Mmaia', sigla: 'V' }
+  voluntaria: { id: 'voluntaria', rotulo: 'Voluntárias Maia', sigla: 'V' }
 });
 
 export const FILTRO_TODOS = 'todos';
 export const CENTRO_PADRAO = Object.freeze({ lat: -22.9056, lon: -47.0608, rotulo: 'Campinas, SP' });
-export const RAIO_BUSCA_METROS = 6000;
-export const RAIO_HOSPITAIS_METROS = 15000;
-export const LIMITE_POR_CATEGORIA = 30;
 
 export const TELEFONES_EMERGENCIA = Object.freeze([
   { numero: '192', nome: 'SAMU', descricao: 'Emergência médica', icone: 'ambulance' },

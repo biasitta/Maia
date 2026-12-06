@@ -1,5 +1,6 @@
 
 import pool from "../config/banco.js";
+import { temTabelaAvaliacoes } from "../services/avaliacoes.js";
 
 /** Colunas que podem ser vistas por qualquer usuária. Nunca inclua `senha` nem `email` de login. */
 const COLUNAS_PUBLICAS = `id_profissional, profissional_nome, registro, especialidade, sub, abordagem,
@@ -9,9 +10,17 @@ const COLUNAS_PUBLICAS = `id_profissional, profissional_nome, registro, especial
 // ==========================================
 // BUSCAR TODOS OS PROFISSIONAIS
 // ==========================================
+/** Acrescenta o total de avaliações quando a tabela existe (migração database/migracao-avaliacoes.sql). */
+async function colunasComTotal() {
+    const total = (await temTabelaAvaliacoes())
+        ? "(SELECT COUNT(*) FROM avaliacao_consulta ac WHERE ac.profissional_id_profissional = profissional.id_profissional)"
+        : "0";
+    return `${COLUNAS_PUBLICAS}, ${total} AS total_avaliacoes`;
+}
+
 export const buscarTodosOsProfissionais = async () => {
     const [linhas] = await pool.execute(
-        `SELECT ${COLUNAS_PUBLICAS} FROM profissional WHERE ativo = 1 ORDER BY profissional_nome`
+        `SELECT ${await colunasComTotal()} FROM profissional WHERE ativo = 1 ORDER BY profissional_nome`
     );
 
     return linhas;
@@ -22,7 +31,7 @@ export const buscarTodosOsProfissionais = async () => {
 // ==========================================
 export const buscarProfissionalPorId = async (id) => {
     const [linhas] = await pool.execute(
-        `SELECT ${COLUNAS_PUBLICAS}
+        `SELECT ${await colunasComTotal()}
          FROM profissional
          WHERE id_profissional = ? AND ativo = 1`,
         [id]

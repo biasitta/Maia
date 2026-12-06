@@ -1,0 +1,16 @@
+/* Avaliações de consultas: estrelas, resumo e comentários. */
+.estrelas-grupo { border: 0; padding: 0; display: grid; gap: var(--esp-2); }
+.estrelas { display: flex; gap: var(--esp-1); }
+.estrela { position: relative; display: grid; place-items: center; width: 3rem; height: 3rem; color: var(--cor-primaria); cursor: pointer; border-radius: var(--raio-md); }
+.estrela input { position: absolute; inset: 0; opacity: 0; cursor: pointer; margin: 0; }
+.estrela .icone { width: 2.25rem; height: 2.25rem; stroke: currentcolor; fill: none; }
+.estrela[data-ativa="true"] .icone { fill: currentcolor; }
+.estrela:has(input:focus-visible) { outline: 3px solid var(--cor-foco); outline-offset: 2px; }
+.estrelas__texto { margin: 0; font-weight: 600; }
+.resumo-avaliacoes { display: grid; gap: var(--esp-2); }
+.resumo-avaliacoes p { margin: 0; display: flex; align-items: center; gap: var(--esp-2); }
+.avaliacao-estrela { width: 1.5rem; height: 1.5rem; fill: currentcolor; stroke: currentcolor; color: var(--cor-primaria); flex: none; }
+.avaliacao-lista { list-style: none; padding: 0; display: grid; gap: var(--esp-2); margin: 0; }
+.avaliacao-comentario { padding: var(--esp-3); border-left: 4px solid var(--cor-borda); background: var(--cor-elemento); border-radius: var(--raio-sm); }
+.avaliacao-comentario p { display: block; margin: 0; overflow-wrap: anywhere; }
+.avaliacao-data { color: var(--cor-texto-suave); font-size: var(--texto-pequeno); }

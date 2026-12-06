@@ -1,5 +1,7 @@
 import { ambiente } from "../config/ambiente.js";
 import { buscarHorariosOcupados } from "../model/Profissional.js";
+import { temTabelaAvaliacoes } from "../services/avaliacoes.js";
+import { AGORA_NO_BRASIL } from "../constants/fuso.js";
 import bcrypt from "bcryptjs";
 import pool from "../config/banco.js";
 import { OAuth2Client } from "google-auth-library";
@@ -776,9 +778,19 @@ export const meusAgendamentos = async (req, res) => {
       return res.json([]);
     }
 
+    const isAvaliacaoAtiva = await temTabelaAvaliacoes();
+    const colunaNota = isAvaliacaoAtiva ? "ac.nota" : "NULL";
+    const juncaoNota = isAvaliacaoAtiva
+      ? "LEFT JOIN avaliacao_consulta ac ON ac.agendamento_id_agendamento = a.id_agendamento"
+      : "";
+
     const [consultas] = await pool.execute(
       `SELECT 
         a.id_agendamento,
+        ${colunaNota} AS nota_avaliada,
+        (LOWER(COALESCE(a.status, 'agendado')) NOT LIKE 'cancelad%'
+          AND (LOWER(COALESCE(a.status, 'agendado')) = 'realizada'
+               OR (a.data_agendamento + a.horario) <= ${AGORA_NO_BRASIL})) AS pode_avaliar,
         a.USUARIO_id_usuario,
         a.PROFISSIONAL_id_profissional,
         profissional_nome,
@@ -800,6 +812,7 @@ export const meusAgendamentos = async (req, res) => {
         FROM agendamento a
         LEFT JOIN usuario u ON a.USUARIO_id_usuario = u.id_usuario OR a.email_paciente = u.email
         LEFT JOIN profissional p ON a.PROFISSIONAL_id_profissional = p.id_profissional
+        ${juncaoNota}
         WHERE a.email_paciente = ? 
         ORDER BY a.data_agendamento ASC, a.horario ASC`,
       [emailParam]

@@ -1,9 +1,5 @@
+import { HOJE_NO_BRASIL, HORA_NO_BRASIL } from "../constants/fuso.js";
 import db from "../config/banco.js";
-
-const FUSO = "America/Sao_Paulo";
-// O servidor roda em UTC: sem o fuso, registros feitos à noite cairiam no dia seguinte.
-const HOJE_NO_BRASIL = `(NOW() AT TIME ZONE '${FUSO}')::date`;
-const HORA_NO_BRASIL = `(NOW() AT TIME ZONE '${FUSO}')::time(0)`;
 
 let consultaColunaHora = null;
 

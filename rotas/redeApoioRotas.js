@@ -1,4 +1,5 @@
 import express from "express";
+import { buscarLocais } from "../controller/LocaisController.js";
 import db from "../config/banco.js"; // Conexão com o MySQL
 import { 
     listarChamados, 
@@ -14,6 +15,7 @@ const router = express.Router();
 const exigirSessao = (req, res, next) =>
     req.session?.usuarioEmail ? next() : res.status(401).json({ erro: "Entre na sua conta para ver a rede de apoio." });
 router.get("/rede-apoio", exigirSessao, listarVoluntarias);
+router.get("/locais", exigirSessao, buscarLocais);
 
 // Rotas de Autenticação e Perfil
 router.post("/login", loginRedeApoio);

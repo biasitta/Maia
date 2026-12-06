@@ -1,6 +1,7 @@
 import { abrirModal } from '../../ui/modal.js';
 import { icone } from '../../ui/icones.js';
 import { criarImagem, montarSobre } from './apresentacao.js';
+import { buscarResumoDoProfissional, criarResumoAvaliacoes } from '../avaliacao/index.js';
 
 const ROTA_AGENDAMENTO = '/agendamento.html';
 
@@ -29,6 +30,11 @@ function criarLinhas(profissional) {
   return lista;
 }
 
+async function carregarAvaliacoes(idProfissional, destino) {
+  const resposta = await buscarResumoDoProfissional(idProfissional);
+  if (resposta.ok) destino.append(criarResumoAvaliacoes(resposta.dados));
+}
+
 /**
  * Modal com a descrição completa do profissional e o atalho para agendar.
  * @param {object} profissional registro público retornado por /dados/profissionais
@@ -54,7 +60,9 @@ export function abrirDetalhesProfissional(profissional) {
     <a class="btn" href="${ROTA_AGENDAMENTO}?profissional=${profissional.id_profissional}">${icone('calendar')}<span>Agendar consulta</span></a>
     <button type="button" class="btn btn--secundario" data-fechar>Fechar</button>`;
 
-  conteudo.append(topo, sobre, criarLinhas(profissional), acoes);
+  const espacoAvaliacoes = document.createElement('div');
+  conteudo.append(topo, sobre, criarLinhas(profissional), espacoAvaliacoes, acoes);
+  carregarAvaliacoes(profissional.id_profissional, espacoAvaliacoes);
   const modal = abrirModal({ titulo: profissional.profissional_nome, conteudo, classe: 'modal--larga' });
   acoes.querySelector('[data-fechar]').addEventListener('click', modal.fechar);
 }

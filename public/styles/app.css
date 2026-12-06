@@ -77,3 +77,7 @@ body { background: var(--bg-app) fixed var(--cor-fundo); color: var(--cor-texto)
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms; transition-duration: 0.01ms; } }
 .app-pagina .cartao + .cartao { margin-top: var(--esp-6); }
 
+
+/* Selo de mensagens novas no item Assistente */
+.app-nav__item { position: relative; }
+.app-nav__selo { display: inline-grid; place-items: center; min-width: 1.35rem; height: 1.35rem; padding: 0 0.3rem; border-radius: var(--raio-total); background: var(--cor-superficie); color: var(--cor-primaria); border: 2px solid var(--cor-primaria); font-size: 0.75rem; font-weight: 800; line-height: 1; }

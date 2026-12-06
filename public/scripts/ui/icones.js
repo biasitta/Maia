@@ -26,6 +26,7 @@ const CAMINHOS = {
   'send': '<path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/>',
   'pencil': '<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',
   'shield': '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',
+  'star': '<path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8-6.2-3.3-6.2 3.3 1.2-6.8-5-4.9 6.9-1z"/>',
   'monitor-up': '<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4M12 13V7M9 10l3-3 3 3"/>',
   'monitor-x': '<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4M9.5 7.5l5 5M14.5 7.5l-5 5"/>',
   'ambulance': '<rect x="2" y="6" width="14" height="11" rx="2"/><path d="M16 10h3l3 3v4h-6M8 9v5M5.5 11.5h5"/><circle cx="7" cy="18" r="2"/><circle cx="18" cy="18" r="2"/>',

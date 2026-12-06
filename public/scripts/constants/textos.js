@@ -1,5 +1,5 @@
 export const INSTAGRAM_URL = 'https://www.instagram.com/mmaiabrasil';
-export const NOME_PLATAFORMA = 'Mmaia Brasil';
+export const NOME_PLATAFORMA = 'Maia';
 export const CHAVE_TEMA = 'maia.tema';
 export const TEMAS = Object.freeze({ PADRAO: 'padrao', ALTO_CONTRASTE: 'alto-contraste' });
 export const TOAST_DURACAO_MS = 6000;

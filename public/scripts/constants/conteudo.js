@@ -48,7 +48,7 @@ export const CONTEUDOS = Object.freeze({
   },
   '/privacidade': {
     titulo: 'Política de privacidade',
-    resumo: 'Como a Mmaia Brasil trata seus dados pessoais, conforme a LGPD (Lei 13.709/2018).',
+    resumo: 'Como a Maia trata seus dados pessoais, conforme a LGPD (Lei 13.709/2018).',
     aviso: 'Versão para revisão jurídica antes da publicação oficial.',
     secoes: [
       { titulo: 'Dados que coletamos', texto: 'Apenas o necessário: nome, e-mail, telefone, data de nascimento, fase da gestação e registros que você mesma escolhe fazer, como o diário emocional. Dados de saúde são dados sensíveis e só são tratados com o seu consentimento.' },
@@ -64,7 +64,7 @@ export const CONTEUDOS = Object.freeze({
     resumo: 'Regras básicas para usar a plataforma com segurança.',
     aviso: 'Versão para revisão jurídica antes da publicação oficial.',
     secoes: [
-      { titulo: 'Sobre a plataforma', texto: 'A Mmaia Brasil oferece informação, acolhimento e ferramentas de acompanhamento. Ela não substitui atendimento médico de urgência.' },
+      { titulo: 'Sobre a plataforma', texto: 'A Maia oferece informação, acolhimento e ferramentas de acompanhamento. Ela não substitui atendimento médico de urgência.' },
       { titulo: 'Emergências', texto: 'Em emergência, ligue 192 (SAMU) ou 190, ou vá à unidade de saúde mais próxima.' },
       { titulo: 'Uso responsável', texto: 'Respeite as outras usuárias no mural. Conteúdo ofensivo ou que exponha terceiros pode ser removido.' },
       { titulo: 'Sua conta', texto: 'Mantenha sua senha em segurança. Você pode excluir sua conta e seus dados quando quiser.' }

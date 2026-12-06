@@ -3,6 +3,9 @@ import express from "express";
 // Importamos todas as funções exportadas do controller (com a extensão .js obrigatória)
 import * as clienteController from "../controller/ClienteController.js";
 import * as senhaController from "../controller/SenhaController.js";
+import * as avaliacaoController from "../controller/AvaliacaoController.js";
+import { exigirPerfil } from "../middleware/permissoes.js";
+import { PERFIS } from "../constants/perfis.js";
 
 const limitadorVerificacao = criarLimitadorTentativas({ janelaMs: 15 * 60 * 1000, maximo: 5 });
 
@@ -33,6 +36,7 @@ router.post("/redefinir-senha", clienteController.redefinirSenha);
 // ===================== Perfil e Dados do Usuário Logado =====================
 router.get("/me", exigirLoginApi, clienteController.meusDados);
 router.delete("/conta", exigirLoginApi, clienteController.excluirConta);
+router.post("/avaliacao", exigirLoginApi, exigirPerfil(PERFIS.USUARIO), avaliacaoController.avaliarConsulta);
 router.post("/senha/codigo", exigirLoginApi, senhaController.solicitarCodigoSenha);
 router.post("/senha/alterar", exigirLoginApi, senhaController.alterarSenhaComCodigo);
 router.get("/perfil", exigirLoginApi, clienteController.paginaPerfil);

@@ -8,6 +8,7 @@ import {
   interpretarDisponibilidade, lerDuracaoMinutos, gerarHorarios, filtrarHorariosLivres, diaAtende
 } from '../features/agendamento/disponibilidade.js';
 import { criarCalendario } from '../features/agendamento/calendario.js';
+import { abrirAvaliacao } from '../features/avaliacao/index.js';
 import { abrirResumoAgendamento } from '../features/agendamento/resumo.js';
 import {
   buscarPerfil, buscarHorariosOcupados, agendar, listarConsultas, cancelarConsulta
@@ -176,7 +177,9 @@ function criarCartaoConsulta(consulta) {
   item.querySelector('[data-status]').textContent = `Status: ${status}`;
   const acoes = item.querySelector('.linha-acoes:last-child');
   if (isOnline && !isEncerrada) acoes.innerHTML += `<a class="btn" href="/telemedicina.html">${icone('video')}<span>Entrar na sala</span></a>`;
-  if (!isEncerrada) {
+  if (consulta.nota_avaliada) acoes.append(criarSeloAvaliacao(consulta.nota_avaliada));
+  else if (consulta.pode_avaliar) acoes.append(criarBotaoAvaliar(consulta));
+  if (!isEncerrada && !consulta.pode_avaliar) {
     const cancelar = document.createElement('button');
     cancelar.type = 'button';
     cancelar.className = 'btn btn--secundario';
@@ -186,6 +189,26 @@ function criarCartaoConsulta(consulta) {
     acoes.append(cancelar);
   }
   return item;
+}
+
+function criarSeloAvaliacao(nota) {
+  const selo = document.createElement('span');
+  selo.className = 'badge';
+  selo.innerHTML = `${icone('star', 'avaliacao-estrela')}<span></span>`;
+  selo.querySelector('span').textContent = `Você avaliou: ${nota} de 5`;
+  return selo;
+}
+
+function criarBotaoAvaliar(consulta) {
+  const botao = document.createElement('button');
+  botao.type = 'button';
+  botao.className = 'btn';
+  botao.dataset.edita = '';
+  botao.innerHTML = `${icone('star')}<span>Avaliar consulta</span>`;
+  botao.addEventListener('click', async () => {
+    if (await abrirAvaliacao(consulta)) carregarConsultas();
+  });
+  return botao;
 }
 
 function confirmarCancelamento(consulta) {

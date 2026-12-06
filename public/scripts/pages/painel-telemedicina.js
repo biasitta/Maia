@@ -1,6 +1,7 @@
 import { toast } from '../ui/toast.js';
 import { iniciarTelemedicina } from './telemedicina.js';
 import { abrirSalaVideo } from '../features/telemedicina/sala-video.js';
+import { buscarMinhasAvaliacoes, criarResumoAvaliacoes } from '../features/avaliacao/index.js';
 
 const STATUS_URL = '/profissional/agendamento/status';
 
@@ -39,3 +40,13 @@ async function aoClicarNaAgenda(evento) {
 document.addEventListener('click', aoClicarNaAgenda);
 const lista = document.getElementById('lista-consultas');
 if (lista) iniciarTelemedicina(lista);
+
+async function carregarAvaliacoes() {
+  const destino = document.getElementById('avaliacoes-profissional');
+  if (!destino) return;
+  const resposta = await buscarMinhasAvaliacoes();
+  if (!resposta.ok) return (destino.textContent = resposta.erro);
+  destino.replaceChildren(criarResumoAvaliacoes(resposta.dados));
+}
+
+carregarAvaliacoes();

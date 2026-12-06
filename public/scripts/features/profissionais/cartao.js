@@ -15,7 +15,8 @@ export function criarCartaoProfissional(profissional) {
   item.querySelector('[data-foto]').replaceWith(criarImagem(profissional));
   item.querySelector('[data-nome]').textContent = profissional.profissional_nome;
   item.querySelector('[data-esp]').textContent = profissional.especialidade;
-  item.querySelector('[data-nota]').textContent = `Nota ${profissional.avaliacao} de 5`;
+  const total = Number(profissional.total_avaliacoes) || 0;
+  item.querySelector('[data-nota]').textContent = `Nota ${profissional.avaliacao} de 5${total > 0 ? ` (${total} avaliação(ões))` : ''}`;
   item.querySelector('[data-atende]').textContent = `Atendimento: ${profissional.atendimento}`;
   const botao = item.querySelector('button');
   botao.setAttribute('aria-label', `Saiba mais sobre ${profissional.profissional_nome}`);

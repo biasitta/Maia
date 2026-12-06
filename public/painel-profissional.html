@@ -11,6 +11,7 @@
     
     <link rel="stylesheet" href="./style/responsivo.css">
     <link rel="stylesheet" href="/styles/telemedicina-sala.css">
+    <link rel="stylesheet" href="/styles/avaliacoes.css">
     <script type="module" src="/scripts/pages/painel-telemedicina.js"></script>
     
     <link rel="stylesheet" href="/styles/tokens.css">
@@ -38,6 +39,7 @@
             <button class="aba-btn ativa" onclick="mudarAba('agenda')"><i class="fa-solid fa-calendar-days"></i> Agenda
                 de Consultas</button>
             <button class="aba-btn" onclick="mudarAba('telemedicina')"><i class="fa-solid fa-video"></i> Telemedicina</button>
+            <button class="aba-btn" onclick="mudarAba('avaliacoes')"><i class="fa-solid fa-star"></i> Avaliações</button>
             <button class="aba-btn" onclick="mudarAba('prontuarios')"><i class="fa-solid fa-file-medical"></i>
                 Prontuários dos Pacientes</button>
         </div>
@@ -84,6 +86,12 @@
             <h2>Telemedicina</h2>
             <p>Consultas online agendadas. Você e a paciente entram na mesma sala, com vídeo, áudio e chat.</p>
             <ul class="tm-lista" id="lista-consultas"></ul>
+        </section>
+
+        <section id="aba-avaliacoes" class="secao-aba">
+            <h2>Avaliações dos pacientes</h2>
+            <p>O que as pacientes avaliaram depois das consultas. Os comentários aparecem sem identificação.</p>
+            <div class="tm-cartao" id="avaliacoes-profissional"></div>
         </section>
 
         <section id="aba-prontuarios" class="secao-aba">

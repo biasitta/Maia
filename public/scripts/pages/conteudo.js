@@ -11,7 +11,7 @@ function criarSecao({ titulo, texto }) {
 }
 
 function renderizar(conteudo) {
-  document.title = `${conteudo.titulo} | Mmaia Brasil`;
+  document.title = `${conteudo.titulo} | Maia`;
   const artigo = document.getElementById('artigo');
   artigo.innerHTML = '<header><h1></h1><p class="texto-suave" data-resumo></p></header><p class="badge" data-aviso></p>';
   artigo.querySelector('h1').textContent = conteudo.titulo;
