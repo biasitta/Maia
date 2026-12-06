@@ -941,7 +941,7 @@ export const loginContatoApoio = async (req, res) => {
       `SELECT c.id_contato, c.nome, c.email, c.USUARIO_id_usuario, u.email AS usuario_email
        FROM contato_apoio c
        JOIN usuario u ON c.USUARIO_id_usuario = u.id_usuario
-       WHERE c.email = ? AND c.chave_acesso = ?`,
+       WHERE LOWER(c.email) = LOWER(?) AND c.chave_acesso = ?`,
       [email.trim(), chaveAcesso.trim()]
     );
 

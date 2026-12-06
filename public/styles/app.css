@@ -81,3 +81,8 @@ body { background: var(--bg-app) fixed var(--cor-fundo); color: var(--cor-texto)
 /* Selo de mensagens novas no item Assistente */
 .app-nav__item { position: relative; }
 .app-nav__selo { display: inline-grid; place-items: center; min-width: 1.35rem; height: 1.35rem; padding: 0 0.3rem; border-radius: var(--raio-total); background: var(--cor-superficie); color: var(--cor-primaria); border: 2px solid var(--cor-primaria); font-size: 0.75rem; font-weight: 800; line-height: 1; }
+
+/* Telas com CSS antigo definiam body como flex (por causa da barra lateral): aqui o corpo é bloco. */
+body { display: block; flex-direction: initial; }
+.app-pagina { width: 100%; }
+.app-pagina .conteudo { flex: none; overflow: visible; }
