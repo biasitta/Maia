@@ -1,4 +1,4 @@
-# Mmaia Brasil
+# Maia
 
 Plataforma web para gestantes e puérperas: diário emocional, consultas, telemedicina e rede de apoio.
 
